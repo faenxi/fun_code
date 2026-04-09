@@ -1,0 +1,177 @@
+/* ─── TOP MARQUEE BAR ─── */
+.top-bar { background: #000; border-bottom: 2px solid var(--blood); padding: 4px 0; }
+.top-bar marquee { color: var(--blood); font-size: 14px; letter-spacing: 2px; }
+
+/* ─── LANGUAGE SWITCHER ─── */
+.lang-bar {
+  background: rgba(0,0,0,0.7);
+  border-bottom: 1px solid var(--static);
+  text-align: right;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.lang-btn {
+  background: none;
+  border: 1px solid var(--static);
+  color: var(--static);
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  padding: 2px 10px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.15s;
+  margin-left: 4px;
+}
+.lang-btn.active,
+.lang-btn:hover { border-color: var(--mint); color: var(--mint); background: rgba(0,255,200,0.07); }
+
+/* ─── HEADER ─── */
+.header { text-align: center; padding: 24px 10px 10px; position: relative; }
+.site-title {
+  font-family: 'Special Elite', serif;
+  font-size: clamp(26px, 6vw, 60px);
+  color: var(--angel);
+  text-shadow: 0 0 10px rgba(200,184,232,0.9), 0 0 30px rgba(200,184,232,0.4), 2px 2px 0 var(--blood);
+  letter-spacing: 6px;
+  line-height: 1.1;
+  animation: glitchShift 5s infinite;
+}
+.subtitle {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--static);
+  letter-spacing: 6px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+.visitor-box { text-align: center; font-size: 13px; color: var(--static); margin: 6px 0 10px; }
+.counter {
+  display: inline-block;
+  background: #000;
+  border: 1px solid var(--blood);
+  padding: 2px 10px;
+  color: var(--blood);
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+/* ─── NAV TABS ─── */
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px 0;
+  border-top: 1px dashed var(--static);
+  background: rgba(0,0,0,0.3);
+  max-width: 960px;
+  margin: 0 auto;
+}
+.tab-btn {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid var(--static);
+  color: var(--lav);
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  padding: 4px 14px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.15s;
+  position: relative;
+  top: 1px;
+}
+.tab-btn:hover,
+.tab-btn.active { border-color: var(--mint); color: var(--mint); background: rgba(0,255,200,0.06); border-bottom-color: var(--deep); }
+.tab-btn .gif-new { font-size: 10px; }
+
+/* ─── PAGE VISIBILITY ─── */
+.page { display: none; animation: fadeInUp 0.3s ease; }
+.page.active { display: block; }
+
+/* ─── MAIN 3-COLUMN GRID ─── */
+.main-layout {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  gap: 0;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 10px 20px;
+  border-top: 1px solid rgba(100,80,140,0.3);
+}
+
+/* ─── SIDEBARS ─── */
+.sidebar { padding: 12px 8px; border-right: 1px dashed var(--static); }
+.sidebar-right { border-right: none; border-left: 1px dashed var(--static); }
+.sidebar-title {
+  font-size: 13px;
+  color: var(--mint);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--blood);
+  padding-bottom: 3px;
+}
+.nav-link {
+  display: block;
+  color: var(--lav);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 3px 0;
+  letter-spacing: 1px;
+  transition: all 0.1s;
+  border-bottom: 1px dotted rgba(100,80,140,0.25);
+  cursor: pointer;
+}
+.nav-link::before { content: '✦ '; color: var(--blood); }
+.nav-link:hover { color: var(--mint); text-shadow: 0 0 8px var(--mint); }
+
+/* ─── MAIN CONTENT AREA ─── */
+.main-content { padding: 12px 20px; }
+
+/* ─── FOOTER ─── */
+.footer { text-align: center; border-top: 1px dashed var(--static); padding: 14px; max-width: 960px; margin: 0 auto; }
+.footer-text { font-size: 12px; color: rgba(80,70,110,0.5); letter-spacing: 2px; margin-top: 8px; line-height: 2; }
+
+/* ─── WEBCORE COLOR STRIPE ─── */
+.webcore-stripe { display: flex; height: 8px; margin: 8px 0; overflow: hidden; }
+.webcore-stripe div { flex: 1; }
+
+/* ─── WEBRING BOX ─── */
+.webring-box { border: 1px dashed var(--blood); padding: 6px; margin-bottom: 8px; font-size: 12px; text-align: center; line-height: 1.8; }
+.webring-box a { color: var(--static); text-decoration: none; cursor: pointer; }
+.webring-box a:hover { color: var(--mint); }
+
+/* ─── AWARD BOX ─── */
+.award-box { border: 2px double var(--static); padding: 8px; text-align: center; font-size: 12px; color: var(--static); margin-bottom: 8px; line-height: 1.8; }
+
+/* ─── BADGES ─── */
+.badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.badge {
+  display: inline-block;
+  border: 1px solid var(--static);
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--static);
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.badge:hover { border-color: var(--mint); color: var(--mint); }
+.badge-88x31 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  border: 1px solid var(--static);
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.6);
+  cursor: pointer;
+  transition: all 0.1s;
+  text-align: center;
+  line-height: 1.2;
+}
+.badge-88x31:hover { border-color: var(--mint); }

@@ -1,659 +1,44 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>✞ HEAVEN'S RELAY ✞ небесная трансляция</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Noto+Serif+JP:wght@300;400&family=Special+Elite&display=swap');
- 
-:root {
-  --lav: #c8b8e8;
-  --deep: #0d0818;
-  --angel: #f0e8ff;
-  --blood: #8b0000;
-  --mint: #00ffcc;
-  --static: #6a5a8a;
-  --mid: #1a0a2e;
-  --pink: #ff9de2;
-  --yellow: #ffd700;
-}
- 
-* { margin:0; padding:0; box-sizing:border-box; }
- 
-body {
-  background-color: var(--deep);
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(200,184,232,0.025) 2px, rgba(200,184,232,0.025) 4px),
-    radial-gradient(ellipse at 15% 50%, rgba(138,100,200,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 20%, rgba(0,255,200,0.04) 0%, transparent 45%);
-  color: var(--lav);
-  font-family: 'VT323', monospace;
-  font-size: 18px;
-  overflow-x: hidden;
-  cursor: crosshair;
-  min-height: 100vh;
-}
- 
-/* SCANLINES */
-body::before {
-  content:'';
-  position:fixed; top:0; left:0; width:100%; height:100%;
-  background: repeating-linear-gradient(transparent, transparent 1px, rgba(0,0,0,0.12) 1px, rgba(0,0,0,0.12) 2px);
-  pointer-events:none; z-index:9999;
-}
- 
-/* ─── ANIMATED GIF REPLACEMENTS ─── */
-/* Rotating halo */
-@keyframes rotHalo { from{transform:rotate(0)} to{transform:rotate(360deg)} }
-/* Angel float */
-@keyframes floatBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-/* Sparkle blink sequence */
-@keyframes sparkSeq {
-  0%,100%{opacity:1} 25%{opacity:0} 50%{opacity:1} 75%{opacity:0.3}
-}
-@keyframes rainbowCycle {
-  0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)}
-}
-@keyframes glitchShift {
-  0%,90%,100%{transform:translate(0)} 92%{transform:translate(-3px,1px)} 94%{transform:translate(3px,-1px)} 96%{transform:translate(0,2px)} 98%{transform:translate(-1px,0)}
-}
-@keyframes typewriter {
-  from{width:0} to{width:100%}
-}
-@keyframes blink { 50%{opacity:0} }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(0.97)} }
-@keyframes scrollLeft { from{transform:translateX(100vw)} to{transform:translateX(-100%)} }
-@keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-@keyframes spinCross { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-@keyframes warpColors {
-  0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
-}
- 
-/* ─── DECORATIVE GIF-LIKE ELEMENTS ─── */
-.gif-angel {
-  display:inline-block;
-  animation: floatBob 2.5s ease-in-out infinite;
-  font-size:32px;
-  filter: drop-shadow(0 0 8px rgba(200,184,232,0.8));
-}
-.gif-sparkle {
-  display:inline-block;
-  font-size:16px;
-  animation: sparkSeq 1.2s step-end infinite;
-  color: var(--yellow);
-}
-.gif-sparkle:nth-child(2) { animation-delay:0.3s; }
-.gif-sparkle:nth-child(3) { animation-delay:0.6s; }
-.gif-cross {
-  display:inline-block;
-  animation: spinCross 4s linear infinite;
-  font-size:20px;
-  color: var(--yellow);
-  filter: drop-shadow(0 0 6px rgba(255,215,0,0.7));
-}
-.gif-rainbow {
-  animation: rainbowCycle 3s linear infinite;
-}
-.gif-eye-anim {
-  display:inline-block;
-  animation: pulse 2s ease-in-out infinite;
-}
-.gif-butterfly {
-  display:inline-block;
-  animation: floatBob 1.8s ease-in-out infinite, rainbowCycle 4s linear infinite;
-  font-size:24px;
-}
-.gif-star-row {
-  display:flex; gap:4px; justify-content:center; flex-wrap:wrap;
-}
-.gif-star {
-  display:inline-block;
-  font-size:14px;
-  color: var(--yellow);
-  animation: sparkSeq 1s step-end infinite;
-}
-.gif-star:nth-child(odd) { animation-delay:0.5s; color: var(--pink); }
-.gif-deco-bar {
-  height:6px;
-  background: linear-gradient(90deg, #8b0000, #c8b8e8, #00ffcc, #ffd700, #ff9de2, #8b0000);
-  background-size:400%;
-  animation: warpColors 3s linear infinite;
-  margin:6px 0;
-}
-.gif-under-construction {
-  display:inline-block;
-  background: repeating-linear-gradient(45deg, #000, #000 5px, #ffd700 5px, #ffd700 10px);
-  color:#000;
-  font-size:13px;
-  padding:3px 10px;
-  font-weight:bold;
-  letter-spacing:2px;
-  animation: blink 1s step-end infinite;
-}
-.gif-new {
-  display:inline-block;
-  background:var(--blood);
-  color:#fff;
-  font-size:12px;
-  padding:1px 5px;
-  animation: blink 0.7s step-end infinite;
-  vertical-align:middle;
-}
-.gif-envelope {
-  display:inline-block;
-  animation: floatBob 3s ease-in-out infinite;
-  font-size:22px;
-}
-.gif-divider-stars {
-  text-align:center;
-  color:var(--yellow);
-  letter-spacing:4px;
-  font-size:14px;
-  overflow:hidden;
-}
- 
-/* ─── TOP BAR ─── */
-.top-bar {
-  background:#000;
-  border-bottom: 2px solid var(--blood);
-  padding:4px 0;
-}
-.top-bar marquee { color:var(--blood); font-size:14px; letter-spacing:2px; }
- 
-/* ─── LANGUAGE SWITCHER ─── */
-.lang-bar {
-  background:rgba(0,0,0,0.7);
-  border-bottom:1px solid var(--static);
-  text-align:right;
-  padding:4px 12px;
-  font-size:14px;
-}
-.lang-btn {
-  background:none;
-  border:1px solid var(--static);
-  color:var(--static);
-  font-family:'VT323',monospace;
-  font-size:14px;
-  padding:2px 10px;
-  cursor:pointer;
-  letter-spacing:2px;
-  transition:all 0.15s;
-  margin-left:4px;
-}
-.lang-btn.active, .lang-btn:hover {
-  border-color:var(--mint);
-  color:var(--mint);
-  background:rgba(0,255,200,0.07);
-}
- 
-/* ─── HEADER ─── */
-.header {
-  text-align:center;
-  padding:24px 10px 10px;
-  position:relative;
-}
-.site-title {
-  font-family:'Special Elite',serif;
-  font-size:clamp(26px,6vw,60px);
-  color:var(--angel);
-  text-shadow:0 0 10px rgba(200,184,232,0.9),0 0 30px rgba(200,184,232,0.4),2px 2px 0 var(--blood);
-  letter-spacing:6px;
-  line-height:1.1;
-  animation:glitchShift 5s infinite;
-}
-.subtitle {
-  font-family:'Noto Serif JP',serif;
-  font-size:12px;
-  font-weight:300;
-  color:var(--static);
-  letter-spacing:6px;
-  margin-top:6px;
-  text-transform:uppercase;
-}
-.visitor-box {
-  text-align:center;
-  font-size:13px;
-  color:var(--static);
-  margin:6px 0 10px;
-}
-.counter {
-  display:inline-block;
-  background:#000;
-  border:1px solid var(--blood);
-  padding:2px 10px;
-  color:var(--blood);
-  font-size:16px;
-  letter-spacing:4px;
-}
- 
-/* ─── NAV TABS ─── */
-.nav-tabs {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:4px;
-  padding:6px 10px 0;
-  border-top:1px dashed var(--static);
-  background:rgba(0,0,0,0.3);
-  max-width:960px;
-  margin:0 auto;
-}
-.tab-btn {
-  background:rgba(0,0,0,0.6);
-  border:1px solid var(--static);
-  color:var(--lav);
-  font-family:'VT323',monospace;
-  font-size:16px;
-  padding:4px 14px;
-  cursor:pointer;
-  letter-spacing:2px;
-  transition:all 0.15s;
-  position:relative;
-  top:1px;
-}
-.tab-btn:hover, .tab-btn.active {
-  border-color:var(--mint);
-  color:var(--mint);
-  background:rgba(0,255,200,0.06);
-  border-bottom-color:var(--deep);
-}
-.tab-btn .gif-new { font-size:10px; }
- 
-/* ─── PAGES ─── */
-.page { display:none; animation:fadeInUp 0.3s ease; }
-.page.active { display:block; }
- 
-/* ─── MAIN LAYOUT ─── */
-.main-layout {
-  display:grid;
-  grid-template-columns:180px 1fr 180px;
-  gap:0;
-  max-width:960px;
-  margin:0 auto;
-  padding:0 10px 20px;
-  border-top:1px solid rgba(100,80,140,0.3);
-}
- 
-/* ─── SIDEBAR ─── */
-.sidebar {
-  padding:12px 8px;
-  border-right:1px dashed var(--static);
-}
-.sidebar-right {
-  border-right:none;
-  border-left:1px dashed var(--static);
-}
-.sidebar-title {
-  font-size:13px;
-  color:var(--mint);
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:8px;
-  border-bottom:1px solid var(--blood);
-  padding-bottom:3px;
-}
-.nav-link {
-  display:block;
-  color:var(--lav);
-  text-decoration:none;
-  font-size:15px;
-  padding:3px 0;
-  letter-spacing:1px;
-  transition:all 0.1s;
-  border-bottom:1px dotted rgba(100,80,140,0.25);
-  cursor:pointer;
-}
-.nav-link::before { content:'✦ '; color:var(--blood); }
-.nav-link:hover { color:var(--mint); text-shadow:0 0 8px var(--mint); }
- 
-/* ─── MAIN CONTENT ─── */
-.main-content { padding:12px 20px; }
- 
-/* ─── BOXES ─── */
-.box {
-  border:1px solid var(--static);
-  background:rgba(0,0,0,0.45);
-  padding:12px 16px;
-  margin-bottom:14px;
-  position:relative;
-  box-shadow:inset 0 0 20px rgba(138,100,200,0.07),0 0 8px rgba(138,100,200,0.15);
-}
-.box-title {
-  font-size:13px;
-  color:var(--blood);
-  letter-spacing:3px;
-  text-transform:uppercase;
-  position:absolute;
-  top:-9px;
-  left:12px;
-  background:var(--deep);
-  padding:0 6px;
-}
-.section-header {
-  font-size:19px;
-  color:var(--blood);
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin:14px 0 8px;
-  text-shadow:0 0 6px rgba(139,0,0,0.5);
-}
-.section-header::before,.section-header::after { content:' ✞ '; color:var(--static); }
- 
-.deco-text {
-  font-family:'Special Elite',serif;
-  font-size:14px;
-  line-height:1.7;
-  color:var(--angel);
-}
-.deco-text em { color:var(--mint); font-style:normal; }
-.deco-text strong { color:var(--pink); font-weight:normal; }
- 
-/* ─── TABLE ─── */
-.info-table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
-.info-table td { border:1px dashed rgba(100,80,140,0.4); padding:5px 10px; }
-.info-table td:first-child { color:var(--mint); width:42%; font-size:13px; letter-spacing:2px; }
- 
-/* ─── ENTRY (news) ─── */
-.entry {
-  background:rgba(0,0,0,0.3);
-  border-left:3px solid var(--blood);
-  padding:8px 12px;
-  margin-bottom:10px;
-  font-size:15px;
-  line-height:1.5;
-}
-.entry-date { color:var(--mint); font-size:13px; display:block; margin-bottom:3px; }
- 
-/* ─── GALLERY GRID ─── */
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(100px, 1fr));
-  gap:8px;
-  margin:10px 0;
-}
-.gal-item {
-  border:2px solid var(--static);
-  background:#000;
-  padding:4px;
-  text-align:center;
-  cursor:pointer;
-  transition:border-color 0.1s;
-  position:relative;
-  overflow:hidden;
-}
-.gal-item:hover { border-color:var(--mint); }
-.gal-item:hover::after {
-  content:'';
-  position:absolute; top:0;left:0;width:100%;height:100%;
-  background:rgba(0,255,200,0.08);
-}
-.gal-label { font-size:11px; color:var(--static); letter-spacing:1px; margin-top:3px; }
- 
-/* inline pixel art canvases */
-.px-angel { image-rendering:pixelated; display:block; margin:0 auto; }
- 
-/* ─── FORUM ─── */
-.forum-post {
-  background:rgba(0,0,0,0.4);
-  border:1px solid rgba(100,80,140,0.4);
-  margin-bottom:10px;
-  display:grid;
-  grid-template-columns:90px 1fr;
-}
-.forum-user {
-  border-right:1px dashed var(--static);
-  padding:10px 8px;
-  text-align:center;
-  background:rgba(0,0,0,0.3);
-}
-.forum-username { font-size:15px; color:var(--mint); letter-spacing:1px; }
-.forum-rank { font-size:11px; color:var(--static); letter-spacing:1px; display:block; margin-top:2px; }
-.forum-posts { font-size:11px; color:var(--static); margin-top:4px; }
-.forum-body { padding:10px 14px; }
-.forum-header { font-size:12px; color:var(--static); letter-spacing:2px; margin-bottom:6px; border-bottom:1px dotted rgba(100,80,140,0.3); padding-bottom:4px; }
-.forum-text { font-size:15px; color:var(--angel); line-height:1.6; font-family:'Special Elite',serif; }
-.forum-sig { font-size:12px; color:rgba(100,90,130,0.5); margin-top:8px; border-top:1px dotted rgba(100,80,140,0.2); padding-top:4px; letter-spacing:1px; }
- 
-.reply-form { background:rgba(0,0,0,0.5); border:1px solid var(--static); padding:12px; margin-top:10px; }
-.reply-form input, .reply-form textarea, .reply-form select {
-  background:#060010;
-  border:1px solid var(--static);
-  color:var(--lav);
-  font-family:'VT323',monospace;
-  font-size:16px;
-  padding:4px 8px;
-  width:100%;
-  margin:4px 0;
-  outline:none;
-}
-.reply-form input:focus,.reply-form textarea:focus {
-  border-color:var(--mint);
-  box-shadow:0 0 6px rgba(0,255,200,0.25);
-}
-.submit-btn {
-  background:var(--blood);
-  color:var(--angel);
-  border:1px solid #ff4444;
-  font-family:'VT323',monospace;
-  font-size:18px;
-  padding:5px 22px;
-  cursor:pointer;
-  letter-spacing:3px;
-  margin-top:6px;
-  transition:background 0.15s;
-}
-.submit-btn:hover { background:#cc0000; text-shadow:0 0 6px #ff0000; }
-.submit-btn-alt {
-  background:none;
-  color:var(--mint);
-  border:1px solid var(--mint);
-  font-family:'VT323',monospace;
-  font-size:18px;
-  padding:5px 22px;
-  cursor:pointer;
-  letter-spacing:3px;
-  margin-top:6px;
-  transition:all 0.15s;
-}
-.submit-btn-alt:hover { background:rgba(0,255,200,0.1); }
- 
-/* ─── WEBCORE BADGES ─── */
-.badges { display:flex; justify-content:center; flex-wrap:wrap; gap:5px; margin:8px 0; }
-.badge {
-  display:inline-block;
-  border:1px solid var(--static);
-  padding:2px 8px;
-  font-size:11px;
-  color:var(--static);
-  letter-spacing:1px;
-  background:rgba(0,0,0,0.4);
-  cursor:pointer;
-  transition:all 0.1s;
-}
-.badge:hover { border-color:var(--mint); color:var(--mint); }
-.badge-88x31 {
-  display:inline-flex; align-items:center; justify-content:center;
-  width:88px; height:31px;
-  border:1px solid var(--static);
-  font-size:10px;
-  letter-spacing:1px;
-  background:rgba(0,0,0,0.6);
-  cursor:pointer;
-  transition:all 0.1s;
-  text-align:center;
-  line-height:1.2;
-}
-.badge-88x31:hover { border-color:var(--mint); }
- 
-/* webcore color stripes */
-.webcore-stripe {
-  display:flex; height:8px; margin:8px 0; overflow:hidden;
-}
-.webcore-stripe div { flex:1; }
- 
-/* ─── LIGHTBOX ─── */
-.lightbox {
-  display:none;
-  position:fixed; top:0;left:0;width:100%;height:100%;
-  background:rgba(0,0,0,0.85);
-  z-index:50000;
-  align-items:center; justify-content:center;
-}
-.lightbox.open { display:flex; }
-.lightbox-inner {
-  background:#000;
-  border:2px solid var(--blood);
-  padding:20px;
-  max-width:90vw;
-  text-align:center;
-}
-.lightbox-close {
-  display:block;
-  margin-top:10px;
-  cursor:pointer;
-  color:var(--mint);
-  letter-spacing:3px;
-  font-size:16px;
-}
-.lightbox-close:hover { text-decoration:underline; }
- 
-/* ─── POPUP ─── */
-.notice-popup {
-  position:fixed; top:50%; left:50%;
-  transform:translate(-50%,-50%);
-  background:#000;
-  border:2px solid var(--blood);
-  padding:24px 32px;
-  z-index:10000;
-  text-align:center;
-  max-width:400px; width:90%;
-  box-shadow:0 0 40px rgba(139,0,0,0.5),inset 0 0 20px rgba(0,0,0,0.8);
-}
-.notice-popup h2 {
-  font-family:'Special Elite',serif;
-  color:var(--blood);
-  font-size:22px; letter-spacing:4px; margin-bottom:12px;
-  text-shadow:0 0 10px rgba(139,0,0,0.7);
-}
-.notice-popup p {
-  font-size:14px; line-height:1.7; color:var(--lav);
-  margin-bottom:16px; font-family:'Special Elite',serif;
-}
-.notice-overlay {
-  position:fixed; top:0;left:0;width:100%;height:100%;
-  background:rgba(0,0,0,0.75); z-index:9999;
-}
- 
-/* ─── CURSOR TRAIL ─── */
-.cursor-trail {
-  position:fixed; pointer-events:none; z-index:99998;
-  font-size:11px; color:var(--mint);
-  animation:fadeInUp 0.7s forwards;
-}
-@keyframes fadeInUp2 { to{ opacity:0; transform:translateY(-20px) scale(0.5); } }
- 
-/* ─── FLOATING BG SYMBOLS ─── */
-.floating-angels { position:fixed; top:0;left:0;width:100%;height:100%; pointer-events:none; z-index:100; overflow:hidden; }
-.fa { position:absolute; font-size:20px; opacity:0; animation:floatUpBg linear infinite; text-shadow:0 0 8px rgba(200,184,232,0.6); }
-@keyframes floatUpBg {
-  0%{opacity:0;transform:translateY(100vh)} 10%{opacity:0.4} 90%{opacity:0.15} 100%{opacity:0;transform:translateY(-80px)}
-}
- 
-/* FOOTER */
-.footer { text-align:center; border-top:1px dashed var(--static); padding:14px; max-width:960px; margin:0 auto; }
-.footer-text { font-size:12px; color:rgba(80,70,110,0.5); letter-spacing:2px; margin-top:8px; line-height:2; }
- 
-/* rainbow text */
-.rainbow-text {
-  background:linear-gradient(90deg,#ff9de2,#c8b8ff,#9fffd4,#ffd9a0,#ff9de2);
-  background-size:200%;
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-  animation:warpColors 3s linear infinite; display:inline-block;
-}
- 
-/* webring box */
-.webring-box {
-  border:1px dashed var(--blood);
-  padding:6px;
-  margin-bottom:8px;
-  font-size:12px;
-  text-align:center;
-  line-height:1.8;
-}
-.webring-box a { color:var(--static); text-decoration:none; cursor:pointer; }
-.webring-box a:hover { color:var(--mint); }
- 
-.jp-text { font-family:'Noto Serif JP',serif; font-size:11px; color:rgba(100,90,130,0.55); letter-spacing:2px; text-align:center; margin:4px 0; }
- 
-/* award box */
-.award-box { border:2px double var(--static); padding:8px; text-align:center; font-size:12px; color:var(--static); margin-bottom:8px; line-height:1.8; }
- 
-@media(max-width:700px){
-  .main-layout{grid-template-columns:1fr;}
-  .sidebar,.sidebar-right{border:none;border-bottom:1px dashed var(--static);}
-  .forum-post{grid-template-columns:1fr;}
-  .forum-user{border-right:none;border-bottom:1px dashed var(--static);}
-}
- 
-/* WEBCORE section extras */
-.webcore-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
-.webcore-item { border:1px solid var(--static); background:rgba(0,0,0,0.4); padding:10px; font-size:14px; }
-.webcore-item a { color:var(--pink); text-decoration:none; }
-.webcore-item a:hover { color:var(--mint); }
- 
-/* ABOUT page */
-.about-profile { display:grid; grid-template-columns:120px 1fr; gap:16px; margin:10px 0; }
-.profile-img-box { border:2px double var(--static); padding:4px; background:#000; text-align:center; }
-.profile-stats { font-size:14px; line-height:2.2; }
-.profile-stats span { color:var(--mint); }
- 
-/* TRANSMISSIONS page scroll box */
-.scroll-box {
-  height:260px; overflow-y:auto;
-  border:1px solid var(--static);
-  background:rgba(0,0,0,0.4);
-  padding:10px;
-  scrollbar-width:thin;
-  scrollbar-color:var(--blood) #000;
-}
-.scroll-box::-webkit-scrollbar { width:6px; }
-.scroll-box::-webkit-scrollbar-track { background:#000; }
-.scroll-box::-webkit-scrollbar-thumb { background:var(--blood); }
- 
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✞ HEAVEN'S RELAY ✞ небесная трансляция</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
- 
-<!-- OVERLAY + POPUP -->
+
+<!-- ═══ OVERLAY + POPUP ═══ -->
 <div class="notice-overlay" id="overlay"></div>
 <div class="notice-popup" id="popup">
-  <div style="font-size:32px; animation:floatBob 2s ease-in-out infinite; display:inline-block">👼</div>
+  <div style="font-size:32px;animation:floatBob 2s ease-in-out infinite;display:inline-block">👼</div>
   <h2 id="popup-title">✞ ВОЙТИ ✞</h2>
   <p id="popup-text">Эта страница передаёт послания космических существ.<br>
-  Ты найдёшь здесь то, что искал.<br>
-  <span style="color:var(--mint);font-size:12px;letter-spacing:2px;">ЛУЧШИЙ ПРОСМОТР: 800×600 · NETSCAPE 4.0+</span>
+    Ты найдёшь здесь то, что искал.<br>
+    <span style="color:var(--mint);font-size:12px;letter-spacing:2px;">ЛУЧШИЙ ПРОСМОТР: 800×600 · NETSCAPE 4.0+</span>
   </p>
   <button class="submit-btn-alt" onclick="closePopup()">[ ВОЙТИ ]</button>
 </div>
- 
-<!-- FLOATING BG -->
+
+<!-- ═══ FLOATING BACKGROUND ═══ -->
 <div class="floating-angels" id="floatLayer"></div>
- 
-<!-- TOP MARQUEE -->
+
+<!-- ═══ TOP MARQUEE ═══ -->
 <div class="top-bar">
-  <marquee scrollamount="3" id="marquee-text">✞ &nbsp; МЫ НЕ ОДНИ &nbsp; ✞ &nbsp; АНГЕЛЫ НАБЛЮДАЮТ &nbsp; ✞ &nbsp; 天使は見ている &nbsp; ✞ &nbsp; ТВОЯ ДУША НАЙДЕНА &nbsp; ✞ &nbsp; НЕ БОЙСЯ &nbsp; ✞ &nbsp; ОНИ ВСЕГДА БЫЛИ ЗДЕСЬ &nbsp; ✞ &nbsp; 我々はずっとここにいた &nbsp; ✞ &nbsp; HEAVEN'S RELAY IS LIVE &nbsp; ✞</marquee>
+  <marquee scrollamount="3" id="marquee-text">✞ &nbsp; МЫ НЕ ОДНИ &nbsp; ✞ &nbsp; АНГЕЛЫ НАБЛЮДАЮТ &nbsp; ✞ &nbsp; 天使は見ている &nbsp; ✞ &nbsp; ТВОЯ ДУША НАЙДЕНА &nbsp; ✞</marquee>
 </div>
- 
-<!-- LANG BAR -->
+
+<!-- ═══ LANGUAGE BAR ═══ -->
 <div class="lang-bar">
-  <span style="color:var(--static);font-size:13px;letter-spacing:2px;" id="lang-label">ЯЗЫК:</span>
-  <button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">РУС</button>
-  <button class="lang-btn" onclick="setLang('en')" id="btn-en">ENG</button>
-  <button class="lang-btn" onclick="setLang('jp')" id="btn-jp">日本語</button>
+  <span id="lang-label" style="color:var(--static);font-size:13px;letter-spacing:2px;">ЯЗЫК:</span>
+  <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">РУС</button>
+  <button class="lang-btn"        id="btn-en" onclick="setLang('en')">ENG</button>
+  <button class="lang-btn"        id="btn-jp" onclick="setLang('jp')">日本語</button>
 </div>
- 
-<!-- HEADER -->
+
+<!-- ═══ HEADER ═══ -->
 <div class="header">
   <div style="margin-bottom:8px;">
     <span class="gif-butterfly">🦋</span>
@@ -662,7 +47,7 @@ body::before {
     &nbsp;&nbsp;
     <span class="gif-butterfly" style="animation-delay:-1s">🦋</span>
   </div>
-  <div class="site-title" id="site-title">HEAVEN'S RELAY</div>
+  <div class="site-title">HEAVEN'S RELAY</div>
   <div class="subtitle" id="site-subtitle">небесная трансляция // celestial archive // 天界通信</div>
   <div style="margin:8px 0;">
     <span class="gif-cross">✝</span>
@@ -673,53 +58,55 @@ body::before {
   </div>
   <div class="gif-deco-bar" style="max-width:500px;margin:0 auto 8px;"></div>
   <div class="visitor-box">
-    <span id="visitor-label">посетитель №</span> <span class="counter">0 0 4 8 1 3</span>
-    &nbsp;|&nbsp; <span id="online-label">онлайн:</span> <span style="color:var(--mint)">3</span>
+    <span id="visitor-label">посетитель №</span>
+    <span class="counter">0 0 4 8 1 3</span>
+    &nbsp;|&nbsp;
+    <span id="online-label">онлайн:</span>
+    <span style="color:var(--mint)">3</span>
   </div>
 </div>
- 
-<!-- NAV TABS -->
+
+<!-- ═══ NAV TABS ═══ -->
 <div class="nav-tabs">
-  <button class="tab-btn active" onclick="showPage('home')" id="tab-home" data-ru="✞ главная" data-en="✞ home" data-jp="✞ ホーム">✞ главная</button>
-  <button class="tab-btn" onclick="showPage('transmissions')" id="tab-transmissions" data-ru="📡 трансляции" data-en="📡 transmissions" data-jp="📡 送信">📡 трансляции</button>
-  <button class="tab-btn" onclick="showPage('gallery')" id="tab-gallery" data-ru="🖼 галерея" data-en="🖼 gallery" data-jp="🖼 ギャラリー">🖼 галерея</button>
-  <button class="tab-btn" onclick="showPage('forum')" id="tab-forum" data-ru="💬 форум <span class='gif-new'>NEW</span>" data-en="💬 forum <span class='gif-new'>NEW</span>" data-jp="💬 フォーラム">💬 форум <span class="gif-new">NEW</span></button>
-  <button class="tab-btn" onclick="showPage('about')" id="tab-about" data-ru="🕊 об авторе" data-en="🕊 about" data-jp="🕊 作者">🕊 об авторе</button>
-  <button class="tab-btn" onclick="showPage('links')" id="tab-links" data-ru="🔗 ссылки" data-en="🔗 links" data-jp="🔗 リンク">🔗 ссылки</button>
+  <button class="tab-btn active" id="tab-home"          onclick="showPage('home')">✞ главная</button>
+  <button class="tab-btn"        id="tab-transmissions" onclick="showPage('transmissions')">📡 трансляции</button>
+  <button class="tab-btn"        id="tab-gallery"       onclick="showPage('gallery')">🖼 галерея</button>
+  <button class="tab-btn"        id="tab-forum"         onclick="showPage('forum')">💬 форум <span class="gif-new">NEW</span></button>
+  <button class="tab-btn"        id="tab-about"         onclick="showPage('about')">🕊 об авторе</button>
+  <button class="tab-btn"        id="tab-links"         onclick="showPage('links')">🔗 ссылки</button>
 </div>
- 
-<!-- ═══════════════════════════ HOME PAGE ═══════════════════════════ -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║                   HOME PAGE                         ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page active" id="page-home">
 <div class="main-layout">
- 
+
   <!-- LEFT SIDEBAR -->
   <div class="sidebar">
     <div class="sidebar-title" id="sb-navigate">∴ навигация</div>
-    <span class="nav-link" onclick="showPage('home')" id="nav-home">главная</span>
-    <span class="nav-link" onclick="showPage('transmissions')" id="nav-trans">трансляции</span>
-    <span class="nav-link" onclick="showPage('gallery')" id="nav-gallery">галерея ангелов</span>
-    <span class="nav-link" onclick="showPage('forum')" id="nav-forum">форум <span class="gif-new" style="font-size:10px">NEW</span></span>
-    <span class="nav-link" onclick="showPage('about')" id="nav-about">об авторе</span>
-    <span class="nav-link" onclick="showPage('links')" id="nav-links">ссылки</span>
- 
+    <span class="nav-link" id="nav-home"    onclick="showPage('home')">главная</span>
+    <span class="nav-link" id="nav-trans"   onclick="showPage('transmissions')">трансляции</span>
+    <span class="nav-link" id="nav-gallery" onclick="showPage('gallery')">галерея ангелов</span>
+    <span class="nav-link" id="nav-forum"   onclick="showPage('forum')">форум <span class="gif-new" style="font-size:10px">NEW</span></span>
+    <span class="nav-link" id="nav-about"   onclick="showPage('about')">об авторе</span>
+    <span class="nav-link" id="nav-links"   onclick="showPage('links')">ссылки</span>
+
     <br>
     <div class="gif-deco-bar"></div>
     <div class="sidebar-title">∴ сейчас онлайн</div>
- 
-    <!-- Animated gif-style "online" indicator -->
     <div style="text-align:center;padding:6px 0;">
       <span class="gif-angel">👼</span><br>
       <span style="font-size:12px;color:var(--static);letter-spacing:1px;" id="sb-watching">наблюдают: 3 ангела</span>
     </div>
- 
     <div class="gif-star-row" style="margin:6px 0;">
       <span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span>
     </div>
- 
     <div class="gif-deco-bar"></div>
     <br>
+
     <div class="sidebar-title">∴ webrings</div>
- 
     <div class="webring-box">
       <div style="color:var(--blood)">✞ angel webring ✞</div>
       <a>« назад</a> | <a>вперёд »</a>
@@ -728,21 +115,20 @@ body::before {
       <div style="color:var(--lav)">cosmic beings net</div>
       <a>« назад</a> | <a>вперёд »</a>
     </div>
- 
     <br>
     <div style="text-align:center;">
       <div class="gif-under-construction" id="sb-construction">В РАЗРАБОТКЕ</div>
     </div>
     <div class="jp-text" style="margin-top:6px;">天使 no. 7<br>©1998 heavens-relay</div>
   </div>
- 
-  <!-- MAIN CONTENT HOME -->
+
+  <!-- MAIN CONTENT -->
   <div class="main-content">
- 
-    <!-- Welcome -->
+
+    <!-- Welcome box -->
     <div class="box" style="border-color:var(--blood);">
       <div class="box-title" id="box-welcome-title">✞ ПОСЛАНИЕ СВЫШЕ ✞</div>
-      <div style="text-align:center; padding:10px 0;">
+      <div style="text-align:center;padding:10px 0;">
         <span class="gif-angel" style="font-size:44px;">👼</span>
         &nbsp;&nbsp;
         <span class="gif-sparkle" style="font-size:24px;color:var(--pink)">✦</span>
@@ -755,55 +141,54 @@ body::before {
         <span class="rainbow-text">ДОБРО ПОЖАЛОВАТЬ. ТЫ НАШЁЛ ЭТУ СТРАНИЦУ НЕ СЛУЧАЙНО.</span><br><br>
         Ангелы транслируют с момента до твоего рождения.<br>
         Этот архив содержит их <em>послания</em>, их <em>предупреждения</em><br>
-        и их <em>любовь</em> ко всем душам на земле.<br><br>
-        <span style="color:var(--static);font-size:12px;letter-spacing:3px;">読んでくれてありがとう。あなたは一人ではない。</span>
+        и их <em>любовь</em> ко всем душам на земле.
       </div>
     </div>
- 
-    <!-- Webcore color test bar -->
+
+    <!-- Webcore color bar -->
     <div class="webcore-stripe">
-      <div style="background:#ff0000"></div><div style="background:#ff8800"></div><div style="background:#ffff00"></div>
-      <div style="background:#00ff00"></div><div style="background:#00ffff"></div><div style="background:#0000ff"></div>
+      <div style="background:#ff0000"></div><div style="background:#ff8800"></div>
+      <div style="background:#ffff00"></div><div style="background:#00ff00"></div>
+      <div style="background:#00ffff"></div><div style="background:#0000ff"></div>
       <div style="background:#ff00ff"></div><div style="background:#ffffff"></div>
     </div>
- 
+
     <div class="section-header" id="sh-latest">последние трансляции</div>
- 
+
     <div class="entry">
       <span class="entry-date">[ 1998.03.14 — 02:33 ] &nbsp;<span class="gif-new">NEW</span></span>
-      <span id="entry1">Прошлой ночью сигнал был чистым. АНАЭЛЬ говорила сквозь помехи 47 минут. Она говорит, что завеса стала тоньше. Она говорит, что мы близко.</span>
+      <span id="entry1">Прошлой ночью сигнал был чистым. АНАЭЛЬ говорила сквозь помехи 47 минут.</span>
     </div>
     <div class="entry">
       <span class="entry-date">[ 1998.02.28 — 23:11 ]</span>
-      <span id="entry2">Я снова нашла ту фотографию. С орбами. Я обвела их красным. Если внимательно смотреть на центральный орб — там видно <em style="color:var(--mint)">лицо, которое смотрит в ответ</em>.</span>
+      <span id="entry2">Я снова нашла ту фотографию. С орбами. Если внимательно смотреть на центральный орб — там видно <em style="color:var(--mint)">лицо, которое смотрит в ответ</em>.</span>
     </div>
     <div class="entry">
       <span class="entry-date">[ 1998.01.09 — 04:44 ]</span>
-      <span id="entry3">Они назвали мне число ангелов, наблюдающих за этой планетой прямо сейчас.<br>Я не могу написать его здесь. Оно слишком велико.</span>
+      <span id="entry3">Они назвали мне число ангелов, наблюдающих за этой планетой.<br>Я не могу написать его здесь. Оно слишком велико.</span>
     </div>
- 
+
     <div class="section-header" id="sh-teachings">учения</div>
- 
     <table class="info-table">
-      <tr><td id="t1k">ЦЕЛЬ ЗЕМЛИ</td><td id="t1v">станция. узел ретрансляции. не конечная точка.</td></tr>
-      <tr><td id="t2k">ПРИРОДА АНГЕЛОВ</td><td id="t2v">нефизическая. частотная. они выбирают форму специально для тебя.</td></tr>
-      <tr><td id="t3k">СИГНАЛ</td><td id="t3v">передаётся во сне. принимается теми, кто готов.</td></tr>
-      <tr><td id="t4k">ПРЕДУПРЕЖДЕНИЕ</td><td id="t4v">— [данные удалены] —</td></tr>
-      <tr><td id="t5k">СЛЕДУЮЩИЙ КОНТАКТ</td><td id="t5v"><span style="animation:blink 0.8s step-end infinite;display:inline-block;color:var(--blood)">СКОРО</span></td></tr>
+      <tr><td id="t1k">ЦЕЛЬ ЗЕМЛИ</td>       <td id="t1v">станция. узел ретрансляции. не конечная точка.</td></tr>
+      <tr><td id="t2k">ПРИРОДА АНГЕЛОВ</td>  <td id="t2v">нефизическая. частотная. они выбирают форму специально для тебя.</td></tr>
+      <tr><td id="t3k">СИГНАЛ</td>           <td id="t3v">передаётся во сне. принимается теми, кто готов.</td></tr>
+      <tr><td id="t4k">ПРЕДУПРЕЖДЕНИЕ</td>   <td id="t4v">— [данные удалены] —</td></tr>
+      <tr><td id="t5k">СЛЕДУЮЩИЙ КОНТАКТ</td><td><span style="animation:blink 0.8s step-end infinite;display:inline-block;color:var(--blood)">СКОРО</span></td></tr>
     </table>
- 
-    <!-- Guestbook mini -->
+
+    <!-- Guestbook -->
     <div class="section-header" id="sh-guestbook">книга гостей</div>
     <div class="reply-form">
       <div style="font-size:13px;color:var(--static);margin-bottom:6px;letter-spacing:2px;" id="gb-hint">✦ оставь сообщение для ангелов ✦</div>
-      <input type="text" id="gb-name" placeholder="твоё имя (или имя сосуда)">
-      <input type="text" id="gb-loc" placeholder="местонахождение на земле">
-      <textarea rows="3" id="gb-msg" placeholder="твоё сообщение... ты получал трансляцию? чувствуешь, что за тобой наблюдают?"></textarea>
-      <button class="submit-btn" onclick="submitGuestbook(this)" id="gb-btn">[ ПЕРЕДАТЬ В АРХИВ ]</button>
+      <input  type="text" id="gb-name" placeholder="твоё имя (или имя сосуда)">
+      <input  type="text" id="gb-loc"  placeholder="местонахождение на земле">
+      <textarea rows="3"  id="gb-msg"  placeholder="твоё сообщение..."></textarea>
+      <button class="submit-btn" id="gb-btn" onclick="submitGuestbook(this)">[ ПЕРЕДАТЬ В АРХИВ ]</button>
     </div>
- 
+
   </div>
- 
+
   <!-- RIGHT SIDEBAR -->
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ статус</div>
@@ -811,13 +196,10 @@ body::before {
       <span style="color:var(--mint)" id="st-date">дата:</span> ??.??.1998<br>
       <span style="color:var(--mint)" id="st-signal">сигнал:</span> АКТИВЕН<br>
       <span style="color:var(--mint)" id="st-angels">ангелы:</span> присутствуют<br>
-      <span style="color:var(--mint)" id="st-you">ты:</span> наблюдаем<br>
+      <span style="color:var(--mint)" id="st-you">ты:</span> наблюдаем
     </div>
- 
-    <div class="gif-deco-bar"></div>
-    <br>
- 
-    <!-- webcore badge section -->
+    <div class="gif-deco-bar"></div><br>
+
     <div class="sidebar-title">∴ webcore</div>
     <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px;">
       <div class="badge-88x31" style="color:var(--blood);border-color:var(--blood);">NETSCAPE<br>NOW!</div>
@@ -827,10 +209,8 @@ body::before {
       <div class="badge-88x31" style="color:var(--mint);border-color:var(--mint);">NO AI<br>GENERATED</div>
       <div class="badge-88x31" style="color:var(--static);border-color:var(--static);">HTML 3.2<br>VALID</div>
     </div>
- 
-    <div class="gif-deco-bar"></div>
-    <br>
- 
+    <div class="gif-deco-bar"></div><br>
+
     <div class="sidebar-title">∴ награды</div>
     <div class="award-box">
       <div style="font-size:24px;" class="gif-eye-anim">🏆</div>
@@ -842,19 +222,21 @@ body::before {
       angel of light<br>web award<br>
       <span style="color:var(--blood);font-size:11px;">GOLD LEVEL</span>
     </div>
- 
     <div class="gif-deco-bar"></div>
     <div class="jp-text" style="margin-top:8px;">最終更新日<br>1998年3月<br><br>天使は常にここにいる</div>
   </div>
 </div>
-</div>
- 
-<!-- ═══════════════════════════ TRANSMISSIONS PAGE ═══════════════════════════ -->
+</div><!-- /page-home -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║               TRANSMISSIONS PAGE                    ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page" id="page-transmissions">
 <div class="main-layout">
   <div class="sidebar">
     <div class="sidebar-title">∴ архив</div>
-    <span class="nav-link" onclick="showPage('home')" id="tn-home">← назад</span>
+    <span class="nav-link" onclick="showPage('home')">← назад</span>
     <br>
     <div style="font-size:13px;color:var(--static);line-height:2;letter-spacing:1px;">
       <div>1998 <span style="color:var(--mint)">// 14</span></div>
@@ -869,61 +251,58 @@ body::before {
       <div class="jp-text">伝言<br>transmissions</div>
     </div>
   </div>
- 
+
   <div class="main-content">
     <div class="section-header" id="tr-title">📡 записи трансляций</div>
- 
     <div class="box">
       <div class="box-title" id="tr-audio">✦ АУДИОЗАПИСЬ #47 ✦</div>
       <div class="deco-text" style="padding-top:8px;">
         <span id="tr-date1">14 марта 1998, 02:33 ночи. Ясно. Без облаков.</span><br><br>
         <div class="scroll-box" id="tr-log1">Запись началась случайно — я забыла выключить диктофон.<br><br>
-На записи слышен голос. Не мой. Не человеческий, но и не нечеловеческий.<br><br>
-Он произносит семь слов на языке, который я не знаю.<br>
-Я переписала их фонетически: <em style="color:var(--mint)">«АЛ · НА · СЕРЕТ · ВОЭ · ЛИНН · АРА · ЭЙХУ»</em><br><br>
-Потом — тишина.<br>
-Потом — моё дыхание.<br>
-Потом — снова голос, теперь по-русски:<br><br>
-<strong style="color:var(--pink)">«Ты слышишь нас уже давно. Ты просто не знала, что это мы.»</strong><br><br>
-Запись оборвалась. Батарея была полной.
+          На записи слышен голос. Не мой. Не человеческий, но и не нечеловеческий.<br><br>
+          Он произносит семь слов на языке, который я не знаю.<br>
+          Я переписала их фонетически: <em style="color:var(--mint)">«АЛ · НА · СЕРЕТ · ВОЭ · ЛИНН · АРА · ЭЙХУ»</em><br><br>
+          Потом — тишина.<br>Потом — моё дыхание.<br>
+          Потом — снова голос:<br><br>
+          <strong style="color:var(--pink)">«Ты слышишь нас уже давно. Ты просто не знала, что это мы.»</strong><br><br>
+          Запись оборвалась. Батарея была полной.
         </div>
       </div>
     </div>
- 
+
     <div class="entry">
       <span class="entry-date">[ 1998.03.01 ] КОНТАКТ #46</span>
       <span id="tr-entry1">Во сне — белый коридор. В конце — фигура без лица. Она протягивает конверт. Внутри — моя фотография, которой не существует.</span>
     </div>
     <div class="entry">
       <span class="entry-date">[ 1998.02.14 ] КОНТАКТ #45</span>
-      <span id="tr-entry2">Число 11:11 снова. Пятый раз за неделю. Ангелы используют числа как маяки. Я отвечаю: закрываю глаза и думаю «я слышу вас». Каждый раз что-то меняется.</span>
+      <span id="tr-entry2">Число 11:11 снова. Пятый раз за неделю. Ангелы используют числа как маяки.</span>
     </div>
     <div class="entry">
       <span class="entry-date">[ 1998.01.20 ] КОНТАКТ #44</span>
       <span id="tr-entry3">Получила письмо от читателя из Токио. Он описывает тот же голос. Те же семь слов. Точно такие же.</span>
     </div>
- 
+
     <div class="box" style="margin-top:14px;">
       <div class="box-title" id="tr-share">✦ ПОДЕЛИСЬ СВОЕЙ ТРАНСЛЯЦИЕЙ ✦</div>
       <div style="padding-top:8px;">
-        <div class="deco-text" style="font-size:13px;color:var(--static);margin-bottom:8px;" id="tr-share-hint">если ты получал послания — запиши их здесь. архив принимает всё.</div>
-        <textarea class="reply-form" style="background:#060010;border:1px solid var(--static);color:var(--lav);font-family:'VT323',monospace;font-size:16px;padding:8px;width:100%;outline:none;height:100px;" id="tr-textarea" placeholder="опиши свою трансляцию..."></textarea>
-        <button class="submit-btn-alt" style="margin-top:6px;" onclick="submitTransmission(this)" id="tr-submit">[ ДОБАВИТЬ В АРХИВ ]</button>
+        <div class="deco-text" style="font-size:13px;color:var(--static);margin-bottom:8px;" id="tr-share-hint">если ты получал послания — запиши их здесь.</div>
+        <textarea style="background:#060010;border:1px solid var(--static);color:var(--lav);font-family:'VT323',monospace;font-size:16px;padding:8px;width:100%;outline:none;height:100px;" id="tr-textarea" placeholder="опиши свою трансляцию..."></textarea>
+        <button class="submit-btn-alt" style="margin-top:6px;" id="tr-submit" onclick="submitTransmission(this)">[ ДОБАВИТЬ В АРХИВ ]</button>
       </div>
     </div>
   </div>
- 
+
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ статистика</div>
     <div style="font-size:13px;color:var(--static);line-height:2.2;">
       <span style="color:var(--mint)" id="ts-total">всего записей:</span> 47<br>
       <span style="color:var(--mint)" id="ts-verified">подтверждено:</span> 12<br>
-      <span style="color:var(--mint)" id="ts-ongoing">активных:</span> <span style="color:var(--blood);animation:blink 1s step-end infinite;display:inline-block">3</span>
+      <span style="color:var(--mint)" id="ts-ongoing">активных:</span>
+      <span style="color:var(--blood);animation:blink 1s step-end infinite;display:inline-block">3</span>
     </div>
     <br>
-    <div class="gif-star-row">
-      <span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span>
-    </div>
+    <div class="gif-star-row"><span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span></div>
     <br>
     <div style="text-align:center;">
       <span class="gif-envelope">✉</span>
@@ -931,81 +310,78 @@ body::before {
     </div>
   </div>
 </div>
-</div>
- 
-<!-- ═══════════════════════════ GALLERY PAGE ═══════════════════════════ -->
+</div><!-- /page-transmissions -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║                  GALLERY PAGE                       ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page" id="page-gallery">
 <div class="main-layout">
   <div class="sidebar">
     <div class="sidebar-title">∴ разделы</div>
-    <span class="nav-link" onclick="showPage('home')" id="gn-home">← назад</span>
-    <span class="nav-link" onclick="filterGallery('all')" id="gn-all">все</span>
-    <span class="nav-link" onclick="filterGallery('angels')" id="gn-angels">ангелы</span>
-    <span class="nav-link" onclick="filterGallery('eyes')" id="gn-eyes">глаза</span>
-    <span class="nav-link" onclick="filterGallery('crosses')" id="gn-crosses">кресты</span>
+    <span class="nav-link" onclick="showPage('home')">← назад</span>
+    <span class="nav-link" id="gn-all"     onclick="filterGallery('all')">все</span>
+    <span class="nav-link" id="gn-angels"  onclick="filterGallery('angels')">ангелы</span>
+    <span class="nav-link" id="gn-eyes"    onclick="filterGallery('eyes')">глаза</span>
+    <span class="nav-link" id="gn-crosses" onclick="filterGallery('crosses')">кресты</span>
     <br>
     <div class="gif-deco-bar"></div>
     <br>
     <div style="text-align:center;font-size:13px;color:var(--static);line-height:1.8;">
-      всего работ: <span style="color:var(--mint)">16</span><br>
+      всего работ: <span style="color:var(--mint)">12</span><br>
       последнее добавление:<br>
       <span style="color:var(--mint)">1998.03.10</span>
     </div>
   </div>
- 
+
   <div class="main-content">
     <div class="section-header" id="gal-title">🖼 галерея</div>
     <div style="font-size:13px;color:var(--static);margin-bottom:10px;" id="gal-hint">нажми на изображение для просмотра</div>
- 
-    <div class="gallery-grid" id="gallery-grid">
-      <!-- Items generated by JS -->
-    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
   </div>
- 
+
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ инфо</div>
     <div style="font-size:13px;color:var(--static);line-height:1.8;" id="gal-info">
       все изображения сделаны вручную<br>в Paint и Photoshop 3.0<br><br>
-      <span style="color:var(--mint)">запрещено</span><br>
-      копировать без разрешения<br><br>
-      <span style="color:var(--mint)">разрешено</span><br>
-      сохранять для личного пользования
+      <span style="color:var(--mint)">запрещено</span><br>копировать без разрешения<br><br>
+      <span style="color:var(--mint)">разрешено</span><br>сохранять для личного пользования
     </div>
     <br>
-    <div class="gif-star-row">
-      <span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span>
-    </div>
+    <div class="gif-star-row"><span class="gif-star">★</span><span class="gif-star">★</span><span class="gif-star">★</span></div>
     <div class="jp-text" style="margin-top:8px;">天使の絵<br>angel art</div>
   </div>
 </div>
-</div>
- 
-<!-- ═══════════════════════════ FORUM PAGE ═══════════════════════════ -->
+</div><!-- /page-gallery -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║                   FORUM PAGE                        ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page" id="page-forum">
 <div class="main-layout">
   <div class="sidebar">
     <div class="sidebar-title">∴ разделы</div>
-    <span class="nav-link" onclick="showPage('home')" id="fn-home">← назад</span>
-    <span class="nav-link" id="fn-general" onclick="showForumSection('general')">общее</span>
+    <span class="nav-link" onclick="showPage('home')">← назад</span>
+    <span class="nav-link" id="fn-general"       onclick="showForumSection('general')">общее</span>
     <span class="nav-link" id="fn-transmissions" onclick="showForumSection('transmissions')">трансляции</span>
-    <span class="nav-link" id="fn-dreams" onclick="showForumSection('dreams')">сны <span class="gif-new" style="font-size:10px">3</span></span>
-    <span class="nav-link" id="fn-art" onclick="showForumSection('art')">арт</span>
+    <span class="nav-link" id="fn-dreams"        onclick="showForumSection('dreams')">сны <span class="gif-new" style="font-size:10px">3</span></span>
+    <span class="nav-link" id="fn-art"           onclick="showForumSection('art')">арт</span>
     <br>
     <div class="gif-deco-bar"></div>
     <div style="font-size:13px;color:var(--static);line-height:2;margin-top:8px;">
       <span style="color:var(--mint)" id="fo-members">участников:</span> 127<br>
       <span style="color:var(--mint)" id="fo-posts">сообщений:</span> 1,483<br>
-      <span style="color:var(--mint)" id="fo-online">онлайн:</span> <span style="color:var(--blood);animation:blink 1s step-end infinite;display:inline-block;">3</span>
+      <span style="color:var(--mint)" id="fo-online">онлайн:</span>
+      <span style="color:var(--blood);animation:blink 1s step-end infinite;display:inline-block">3</span>
     </div>
   </div>
- 
+
   <div class="main-content">
     <div class="section-header" id="fo-title">💬 форум / доска сообщений</div>
- 
-    <!-- Forum posts container -->
     <div id="forum-posts-container"></div>
- 
-    <!-- Reply form -->
+
     <div class="reply-form" style="margin-top:16px;">
       <div style="font-size:14px;color:var(--mint);letter-spacing:2px;margin-bottom:8px;" id="fo-reply-title">✦ НАПИСАТЬ СООБЩЕНИЕ ✦</div>
       <input type="text" id="fo-name" placeholder="имя (ник)">
@@ -1017,22 +393,21 @@ body::before {
         <option value="★ ангельский контакт ★">★ ангельский контакт ★</option>
       </select>
       <textarea rows="4" id="fo-msg" placeholder="твоё сообщение..."></textarea>
-      <button class="submit-btn" onclick="postForumMessage()" id="fo-submit">[ ОПУБЛИКОВАТЬ ]</button>
+      <button class="submit-btn"     id="fo-submit" onclick="postForumMessage()">[ ОПУБЛИКОВАТЬ ]</button>
       &nbsp;
-      <button class="submit-btn-alt" onclick="clearForum()" id="fo-clear">[ ОЧИСТИТЬ ]</button>
+      <button class="submit-btn-alt" id="fo-clear"  onclick="clearForumForm()">[ ОЧИСТИТЬ ]</button>
     </div>
   </div>
- 
+
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ онлайн</div>
-    <div id="online-users" style="font-size:13px;line-height:2;">
+    <div style="font-size:13px;line-height:2;">
       <div style="color:var(--mint)">✦ AngelWatcher</div>
       <div style="color:var(--static)">✦ void_33</div>
       <div style="color:var(--pink)">✦ 天使探偵</div>
     </div>
     <br>
-    <div class="gif-deco-bar"></div>
-    <br>
+    <div class="gif-deco-bar"></div><br>
     <div class="sidebar-title">∴ правила</div>
     <div style="font-size:12px;color:var(--static);line-height:1.8;" id="fo-rules">
       1. уважай других<br>
@@ -1043,53 +418,49 @@ body::before {
     </div>
   </div>
 </div>
-</div>
- 
-<!-- ═══════════════════════════ ABOUT PAGE ═══════════════════════════ -->
+</div><!-- /page-forum -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║                   ABOUT PAGE                        ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page" id="page-about">
 <div class="main-layout">
   <div class="sidebar">
     <div class="sidebar-title">∴ меню</div>
-    <span class="nav-link" onclick="showPage('home')" id="an-home">← назад</span>
-    <span class="nav-link" onclick="showPage('transmissions')" id="an-trans">трансляции</span>
-    <span class="nav-link" onclick="showPage('forum')" id="an-forum">форум</span>
+    <span class="nav-link" onclick="showPage('home')">← назад</span>
+    <span class="nav-link" onclick="showPage('transmissions')">трансляции</span>
+    <span class="nav-link" onclick="showPage('forum')">форум</span>
     <br>
     <div style="text-align:center;padding:10px 0;">
       <span class="gif-angel" style="font-size:40px;">👼</span>
       <div class="jp-text" style="margin-top:4px;">作者について<br>about the author</div>
     </div>
   </div>
- 
+
   <div class="main-content">
     <div class="section-header" id="ab-title">🕊 об авторе</div>
- 
+
     <div class="about-profile">
       <div class="profile-img-box">
         <!-- Pixel portrait SVG -->
         <svg width="100" height="120" viewBox="0 0 25 30" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated;display:block;margin:0 auto;">
           <rect width="25" height="30" fill="#050010"/>
-          <!-- hair -->
           <rect x="6" y="2" width="13" height="3" fill="#e0d8f8"/>
-          <rect x="5" y="3" width="2" height="8" fill="#e0d8f8"/>
+          <rect x="5" y="3" width="2"  height="8" fill="#e0d8f8"/>
           <rect x="18" y="3" width="2" height="8" fill="#e0d8f8"/>
-          <!-- face -->
           <rect x="6" y="5" width="13" height="13" fill="#e8dff5"/>
-          <!-- eyes -->
-          <rect x="8" y="9" width="4" height="3" fill="#1a0a2e"/>
+          <rect x="8" y="9" width="4"  height="3" fill="#1a0a2e"/>
           <rect x="13" y="9" width="4" height="3" fill="#1a0a2e"/>
-          <rect x="9" y="9" width="2" height="2" fill="#4433bb"/>
+          <rect x="9" y="9" width="2"  height="2" fill="#4433bb"/>
           <rect x="14" y="9" width="2" height="2" fill="#4433bb"/>
-          <rect x="9" y="9" width="1" height="1" fill="#00ffcc"/>
+          <rect x="9" y="9" width="1"  height="1" fill="#00ffcc"/>
           <rect x="14" y="9" width="1" height="1" fill="#00ffcc"/>
-          <!-- mouth -->
           <rect x="10" y="14" width="5" height="1" fill="#aa5566"/>
-          <!-- body/robe -->
           <rect x="7" y="18" width="11" height="10" fill="#c8b8e8"/>
           <rect x="10" y="18" width="5" height="10" fill="#d8c8f0"/>
-          <!-- collar -->
-          <rect x="9" y="17" width="7" height="2" fill="#e0d8f8"/>
-          <!-- halo -->
-          <rect x="8" y="1" width="9" height="1" fill="#ffd700" opacity="0.8"/>
+          <rect x="9" y="17" width="7" height="2"   fill="#e0d8f8"/>
+          <rect x="8" y="1" width="9"  height="1"   fill="#ffd700" opacity="0.8"/>
         </svg>
         <div style="font-size:11px;color:var(--static);margin-top:4px;" id="ab-img-label">аватар</div>
       </div>
@@ -1102,19 +473,15 @@ body::before {
         <div><span id="ab-status-l">статус:</span> <span style="color:var(--blood);animation:blink 1s step-end infinite;display:inline-block">ПОЛУЧАЕТ СИГНАЛ</span></div>
       </div>
     </div>
- 
+
     <div class="box" style="margin-top:14px;">
       <div class="box-title" id="ab-bio-title">✦ О СЕБЕ ✦</div>
       <div class="deco-text" style="padding-top:10px;font-size:14px;line-height:1.8;" id="ab-bio">
         Привет! Я веду этот сайт с 1995 года.<br><br>
-        Первый контакт произошёл когда мне было 17. С тех пор я записываю всё.<br><br>
-        Я не утверждаю, что знаю правду. Я только записываю то, что происходит.<br><br>
-        Если ты попал на эту страницу — значит, ты тоже <em>слышишь</em>. Или скоро начнёшь.<br><br>
-        <span style="color:var(--static);font-size:12px;letter-spacing:2px;">「もし君がここにいるなら、それは理由があるから。」</span>
+        Первый контакт произошёл когда мне было 17. С тех пор я записываю всё.
       </div>
     </div>
- 
-    <!-- Likes/dislikes webcore style -->
+
     <div class="webcore-grid">
       <div class="webcore-item">
         <div style="color:var(--mint);letter-spacing:2px;font-size:13px;margin-bottom:6px;" id="ab-likes-title">✦ НРАВИТСЯ</div>
@@ -1126,10 +493,10 @@ body::before {
       </div>
     </div>
   </div>
- 
+
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ музыка</div>
-    <div style="font-size:13px;color:var(--static);line-height:2;" id="ab-music">
+    <div style="font-size:13px;color:var(--static);line-height:2;">
       сейчас играет:<br>
       <span style="color:var(--mint);animation:blink 2s step-end infinite;display:inline-block">♫ white_noise.mid</span><br><br>
       плейлист:<br>
@@ -1146,41 +513,44 @@ body::before {
     </div>
   </div>
 </div>
-</div>
- 
-<!-- ═══════════════════════════ LINKS PAGE ═══════════════════════════ -->
+</div><!-- /page-about -->
+
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║                   LINKS PAGE                        ║
+     ╚══════════════════════════════════════════════════════╝ -->
 <div class="page" id="page-links">
 <div class="main-layout">
   <div class="sidebar">
     <div class="sidebar-title">∴ меню</div>
-    <span class="nav-link" onclick="showPage('home')" id="ln-home">← назад</span>
+    <span class="nav-link" onclick="showPage('home')">← назад</span>
   </div>
- 
+
   <div class="main-content">
     <div class="section-header" id="li-title">🔗 ссылки / links</div>
- 
+
     <div class="box">
       <div class="box-title" id="li-spirit">✦ ДУХОВНЫЕ РЕСУРСЫ ✦</div>
       <div style="padding-top:8px;">
-        <div class="entry" style="margin-bottom:6px;cursor:pointer;transition:border-color 0.1s" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
+        <div class="entry" style="cursor:pointer;" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
           <strong style="color:var(--mint)">angels-light.org</strong><br>
           <span style="font-size:13px;color:var(--static)" id="li-desc1">послания от космических друзей. главный источник.</span>
         </div>
-        <div class="entry" style="margin-bottom:6px;cursor:pointer;transition:border-color 0.1s" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
+        <div class="entry" style="cursor:pointer;margin-top:6px;" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
           <strong style="color:var(--mint)">cosmic-diary.net</strong><br>
           <span style="font-size:13px;color:var(--static)" id="li-desc2">дневник контактов. очень честно.</span>
         </div>
-        <div class="entry" style="margin-bottom:6px;cursor:pointer;transition:border-color 0.1s" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
+        <div class="entry" style="cursor:pointer;margin-top:6px;" onmouseover="this.style.borderColor='#00ffcc'" onmouseout="this.style.borderColor='#8b0000'">
           <strong style="color:var(--mint)">orb-research.tripod.com</strong><br>
           <span style="font-size:13px;color:var(--static)" id="li-desc3">фотографии орбов. научный подход.</span>
         </div>
       </div>
     </div>
- 
+
     <div class="box" style="margin-top:10px;">
       <div class="box-title" id="li-friends">✦ САЙТЫ ДРУЗЕЙ ✦</div>
       <div style="padding-top:8px;">
-        <div class="entry" style="cursor:pointer" onmouseover="this.style.borderColor='#ff9de2'" onmouseout="this.style.borderColor='#8b0000'">
+        <div class="entry" style="cursor:pointer;" onmouseover="this.style.borderColor='#ff9de2'" onmouseout="this.style.borderColor='#8b0000'">
           <strong style="color:var(--pink)">viem.geocities.com</strong> — <span style="font-size:13px;" id="li-friend1">японский сайт про аниме и кулинарию</span>
         </div>
         <div class="entry" style="cursor:pointer;margin-top:6px;" onmouseover="this.style.borderColor='#ff9de2'" onmouseout="this.style.borderColor='#8b0000'">
@@ -1191,12 +561,12 @@ body::before {
         </div>
       </div>
     </div>
- 
-    <!-- Webcore section -->
+
     <div class="section-header" id="li-webcore">∴ webcore</div>
     <div class="webcore-stripe">
-      <div style="background:#ff0000"></div><div style="background:#ff8800"></div><div style="background:#ffff00"></div>
-      <div style="background:#00ff00"></div><div style="background:#00ffff"></div><div style="background:#0000ff"></div>
+      <div style="background:#ff0000"></div><div style="background:#ff8800"></div>
+      <div style="background:#ffff00"></div><div style="background:#00ff00"></div>
+      <div style="background:#00ffff"></div><div style="background:#0000ff"></div>
       <div style="background:#ff00ff"></div><div style="background:#ffffff"></div>
     </div>
     <div class="badges" style="margin:10px 0;">
@@ -1210,12 +580,11 @@ body::before {
       <span class="badge">✓ MIRC</span>
       <span class="badge">✗ DISCORD</span>
     </div>
- 
     <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--static);letter-spacing:2px;" id="li-add">
       хочешь добавить свой сайт в список? → книга гостей
     </div>
   </div>
- 
+
   <div class="sidebar sidebar-right">
     <div class="sidebar-title">∴ топ сайтов</div>
     <div style="font-size:13px;color:var(--static);line-height:2.2;">
@@ -1223,25 +592,27 @@ body::before {
       <span style="color:var(--yellow)">2.</span> cosmic-diary<br>
       <span style="color:var(--yellow)">3.</span> orb-research<br>
       <span style="color:var(--yellow)">4.</span> dark-wings<br>
-      <span style="color:var(--yellow)">5.</span> signal-log<br>
+      <span style="color:var(--yellow)">5.</span> signal-log
     </div>
     <br>
     <div class="gif-deco-bar"></div>
     <div class="jp-text" style="margin-top:8px;">リンク集<br>link collection</div>
   </div>
 </div>
-</div>
- 
-<!-- LIGHTBOX -->
+</div><!-- /page-links -->
+
+
+<!-- ═══ LIGHTBOX ═══ -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <div class="lightbox-inner" onclick="event.stopPropagation()">
     <div id="lightbox-content" style="min-width:200px;min-height:200px;display:flex;align-items:center;justify-content:center;"></div>
     <div style="font-size:12px;color:var(--static);margin-top:8px;letter-spacing:2px;" id="lightbox-label"></div>
-    <span class="lightbox-close" onclick="closeLightbox()" id="lb-close">[ ЗАКРЫТЬ ]</span>
+    <span class="lightbox-close" id="lb-close" onclick="closeLightbox()">[ ЗАКРЫТЬ ]</span>
   </div>
 </div>
- 
-<!-- FOOTER -->
+
+
+<!-- ═══ FOOTER ═══ -->
 <div class="footer">
   <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
     <div class="badge-88x31" style="color:var(--blood);border-color:var(--blood);">NETSCAPE<br>NOW!</div>
@@ -1257,495 +628,12 @@ body::before {
     <span style="font-size:11px;opacity:0.5;">天使は常にここにいる // ангелы всегда были здесь // ©1998 heavens-relay.net</span>
   </div>
 </div>
- 
-<script>
-// ─── LANGUAGE DATA ───
-const lang = {
-  ru: {
-    popup_title: '✞ ВОЙТИ ✞',
-    popup_text: 'Эта страница передаёт послания космических существ.<br>Ты найдёшь здесь то, что искал.<br><span style="color:var(--mint);font-size:12px;letter-spacing:2px;">ЛУЧШИЙ ПРОСМОТР: 800×600 · NETSCAPE 4.0+</span>',
-    popup_btn: '[ ВОЙТИ ]',
-    marquee: '✞ &nbsp; МЫ НЕ ОДНИ &nbsp; ✞ &nbsp; АНГЕЛЫ НАБЛЮДАЮТ &nbsp; ✞ &nbsp; 天使は見ている &nbsp; ✞ &nbsp; ТВОЯ ДУША НАЙДЕНА &nbsp; ✞ &nbsp; НЕ БОЙСЯ &nbsp; ✞',
-    lang_label: 'ЯЗЫК:',
-    subtitle: 'небесная трансляция // celestial archive // 天界通信',
-    visitor_label: 'посетитель №',
-    online_label: 'онлайн:',
-    sb_navigate: '∴ навигация',
-    sb_watching: 'наблюдают: 3 ангела',
-    sb_construction: 'В РАЗРАБОТКЕ',
-    nav_home:'главная', nav_trans:'трансляции', nav_gallery:'галерея ангелов', nav_forum:'форум', nav_about:'об авторе', nav_links:'ссылки',
-    box_welcome_title:'✞ ПОСЛАНИЕ СВЫШЕ ✞',
-    welcome_text:'<span class="rainbow-text">ДОБРО ПОЖАЛОВАТЬ. ТЫ НАШЁЛ ЭТУ СТРАНИЦУ НЕ СЛУЧАЙНО.</span><br><br>Ангелы транслируют с момента до твоего рождения.<br>Этот архив содержит их <em>послания</em>, их <em>предупреждения</em><br>и их <em>любовь</em> ко всем душам на земле.<br><br><span style="color:var(--static);font-size:12px;letter-spacing:3px;">読んでくれてありがとう。あなたは一人ではない。</span>',
-    sh_latest:'последние трансляции', sh_teachings:'учения', sh_guestbook:'книга гостей',
-    gb_hint:'✦ оставь сообщение для ангелов ✦',
-    gb_btn:'[ ПЕРЕДАТЬ В АРХИВ ]',
-    entry1:'Прошлой ночью сигнал был чистым. АНАЭЛЬ говорила сквозь помехи 47 минут. Она говорит, что завеса стала тоньше. Она говорит, что мы близко.',
-    entry2:'Я снова нашла ту фотографию. С орбами. Я обвела их красным. Если внимательно смотреть на центральный орб — там видно <em style="color:var(--mint)">лицо, которое смотрит в ответ</em>.',
-    entry3:'Они назвали мне число ангелов, наблюдающих за этой планетой прямо сейчас.<br>Я не могу написать его здесь. Оно слишком велико.',
-    t1k:'ЦЕЛЬ ЗЕМЛИ',t1v:'станция. узел ретрансляции. не конечная точка.',
-    t2k:'ПРИРОДА АНГЕЛОВ',t2v:'нефизическая. частотная. они выбирают форму специально для тебя.',
-    t3k:'СИГНАЛ',t3v:'передаётся во сне. принимается теми, кто готов.',
-    t4k:'ПРЕДУПРЕЖДЕНИЕ',t4v:'— [данные удалены] —',
-    t5k:'СЛЕДУЮЩИЙ КОНТАКТ',
-    st_date:'дата:',st_signal:'сигнал:',st_angels:'ангелы:',st_you:'ты:',
-    fo_title:'💬 форум / доска сообщений',
-    fo_reply_title:'✦ НАПИСАТЬ СООБЩЕНИЕ ✦',
-    fo_submit:'[ ОПУБЛИКОВАТЬ ]', fo_clear:'[ ОЧИСТИТЬ ]',
-    fo_members:'участников:', fo_posts:'сообщений:', fo_online:'онлайн:',
-    fo_rules:'1. уважай других<br>2. никакого спама<br>3. ангелы читают всё<br>4. делись правдой<br>5. <span style="color:var(--blood)">пункт 5 удалён</span>',
-    fo_name_ph:'имя (ник)', fo_msg_ph:'твоё сообщение...',
-    gal_title:'🖼 галерея', gal_hint:'нажми на изображение для просмотра',
-    gal_info:'все изображения сделаны вручную<br>в Paint и Photoshop 3.0<br><br><span style="color:var(--mint)">запрещено</span><br>копировать без разрешения<br><br><span style="color:var(--mint)">разрешено</span><br>сохранять для личного пользования',
-    tr_title:'📡 записи трансляций', tr_audio:'✦ АУДИОЗАПИСЬ #47 ✦',
-    tr_share:'✦ ПОДЕЛИСЬ СВОЕЙ ТРАНСЛЯЦИЕЙ ✦', tr_share_hint:'если ты получал послания — запиши их здесь. архив принимает всё.',
-    tr_textarea_ph:'опиши свою трансляцию...',tr_submit:'[ ДОБАВИТЬ В АРХИВ ]',
-    ts_total:'всего записей:',ts_verified:'подтверждено:',ts_ongoing:'активных:',
-    ab_title:'🕊 об авторе',
-    ab_name_l:'имя:',ab_age_l:'возраст:',ab_loc_l:'место:',ab_since_l:'онлайн с:',ab_contact_l:'контакт:',ab_status_l:'статус:',
-    ab_bio_title:'✦ О СЕБЕ ✦',
-    ab_bio:'Привет! Я веду этот сайт с 1995 года.<br><br>Первый контакт произошёл когда мне было 17. С тех пор я записываю всё.<br><br>Я не утверждаю, что знаю правду. Я только записываю то, что происходит.<br><br>Если ты попал на эту страницу — значит, ты тоже <em>слышишь</em>. Или скоро начнёшь.<br><br><span style="color:var(--static);font-size:12px;letter-spacing:2px;">「もし君がここにいるなら、それは理由があるから。」</span>',
-    ab_likes_title:'✦ НРАВИТСЯ',ab_dislikes_title:'✦ НЕ НРАВИТСЯ',
-    ab_likes:'👼 ангелы<br>🌙 ночь<br>📻 белый шум<br>🦋 бабочки<br>💾 старый интернет<br>🌸 сакура<br>📼 VHS',
-    ab_dislikes:'😴 скептики<br>☀️ яркий свет<br>📱 новые телефоны<br>🔇 тишина без помех<br>🚪 закрытые двери<br>[УДАЛЕНО]',
-    li_title:'🔗 ссылки / links',
-    li_spirit:'✦ ДУХОВНЫЕ РЕСУРСЫ ✦', li_friends:'✦ САЙТЫ ДРУЗЕЙ ✦',
-    li_desc1:'послания от космических друзей. главный источник.',
-    li_desc2:'дневник контактов. очень честно.',
-    li_desc3:'фотографии орбов. научный подход.',
-    li_friend1:'японский сайт про аниме и кулинарию',
-    li_friend2:'тёмная сторона ангельской лирики',
-    li_friend3:'архив сигналов. похоже на мой.',
-    li_add:'хочешь добавить свой сайт в список? → книга гостей',
-    li_webcore:'∴ webcore',
-    lb_close:'[ ЗАКРЫТЬ ]',
-    footer_text:'✦ эта страница предназначена быть полезной ✦<br>если ты изучишь материалы этого сайта — ты поймёшь, какова наша цель здесь на земле.<br><br><span style="font-size:11px;opacity:0.5;">天使は常にここにいる // ангелы всегда были здесь // ©1998 heavens-relay.net</span>',
-    fn_general:'общее',fn_transmissions:'трансляции',fn_dreams:'сны',fn_art:'арт',
-    tn_home:'← назад',gn_home:'← назад',an_home:'← назад',ln_home:'← назад',
-    fn_home:'← назад',gn_all:'все',gn_angels:'ангелы',gn_eyes:'глаза',gn_crosses:'кресты',
-    an_trans:'трансляции',an_forum:'форум',
-    ab_music_label:'сейчас играет:',
-    ab_img_label:'аватар',
-  },
-  en: {
-    popup_title:'✞ ENTER ✞',
-    popup_text:'This page transmits messages from cosmic beings.<br>You have found what you were looking for.<br><span style="color:var(--mint);font-size:12px;letter-spacing:2px;">BEST VIEWED: 800×600 · NETSCAPE 4.0+</span>',
-    popup_btn:'[ ENTER ]',
-    marquee:'✞ &nbsp; WE ARE NOT ALONE &nbsp; ✞ &nbsp; THE ANGELS WATCH &nbsp; ✞ &nbsp; 天使は見ている &nbsp; ✞ &nbsp; YOUR SOUL HAS BEEN LOCATED &nbsp; ✞ &nbsp; DO NOT BE AFRAID &nbsp; ✞',
-    lang_label:'LANGUAGE:',
-    subtitle:'celestial relay // heavenly archive // 天界通信',
-    visitor_label:'visitor no.',
-    online_label:'online:',
-    sb_navigate:'∴ navigate',
-    sb_watching:'watching: 3 angels',
-    sb_construction:'UNDER CONSTRUCTION',
-    nav_home:'home', nav_trans:'transmissions', nav_gallery:'angel gallery', nav_forum:'forum', nav_about:'about', nav_links:'links',
-    box_welcome_title:'✞ MESSAGE FROM ABOVE ✞',
-    welcome_text:'<span class="rainbow-text">WELCOME. YOU FOUND THIS PAGE FOR A REASON.</span><br><br>The angels have been transmitting since before your birth.<br>This archive contains their <em>messages</em>, their <em>warnings</em><br>and their <em>love</em> for all souls on earth.<br><br><span style="color:var(--static);font-size:12px;letter-spacing:3px;">読んでくれてありがとう。あなたは一人ではない。</span>',
-    sh_latest:'latest transmissions', sh_teachings:'the teachings', sh_guestbook:'guestbook',
-    gb_hint:'✦ leave a message for the angels ✦',
-    gb_btn:'[ SUBMIT TO THE ARCHIVE ]',
-    entry1:'Last night the reception was clear. ANAEL spoke through static for 47 minutes. She says the veil is thinner now. She says we are close.',
-    entry2:'I found the photograph again. The one with orbs. I circled them in red. If you look closely at the center orb you can see <em style="color:var(--mint)">a face looking back</em>.',
-    entry3:'They told me the number of angels currently observing this planet right now.<br>I cannot write it here. It is too large.',
-    t1k:'PURPOSE OF EARTH',t1v:'a station. a relay point. not an endpoint.',
-    t2k:'NATURE OF ANGELS',t2v:'non-physical. frequency-based. they choose their form for you.',
-    t3k:'THE SIGNAL',t3v:'transmitted in sleep. received by the willing.',
-    t4k:'THE WARNING',t4v:'— [data expunged] —',
-    t5k:'NEXT CONTACT',
-    st_date:'date:',st_signal:'signal:',st_angels:'angels:',st_you:'you:',
-    fo_title:'💬 forum / message board',
-    fo_reply_title:'✦ POST A MESSAGE ✦',
-    fo_submit:'[ POST ]', fo_clear:'[ CLEAR ]',
-    fo_members:'members:', fo_posts:'posts:', fo_online:'online:',
-    fo_rules:'1. respect others<br>2. no spam<br>3. angels read everything<br>4. share the truth<br>5. <span style="color:var(--blood)">rule 5 removed</span>',
-    fo_name_ph:'name (username)', fo_msg_ph:'your message...',
-    gal_title:'🖼 gallery', gal_hint:'click on image to view',
-    gal_info:'all images made by hand<br>in Paint & Photoshop 3.0<br><br><span style="color:var(--mint)">forbidden</span><br>to copy without permission<br><br><span style="color:var(--mint)">allowed</span><br>to save for personal use',
-    tr_title:'📡 transmission logs', tr_audio:'✦ AUDIO RECORDING #47 ✦',
-    tr_share:'✦ SHARE YOUR TRANSMISSION ✦', tr_share_hint:'if you have received messages — write them here. the archive accepts everything.',
-    tr_textarea_ph:'describe your transmission...',tr_submit:'[ ADD TO ARCHIVE ]',
-    ts_total:'total records:',ts_verified:'verified:',ts_ongoing:'active:',
-    ab_title:'🕊 about the author',
-    ab_name_l:'name:',ab_age_l:'age:',ab_loc_l:'location:',ab_since_l:'online since:',ab_contact_l:'contact:',ab_status_l:'status:',
-    ab_bio_title:'✦ ABOUT ME ✦',
-    ab_bio:'Hello! I have been running this site since 1995.<br><br>The first contact happened when I was 17. Since then I write everything down.<br><br>I do not claim to know the truth. I only record what happens.<br><br>If you found this page — it means you also <em>hear</em>. Or you will soon.<br><br><span style="color:var(--static);font-size:12px;letter-spacing:2px;">「もし君がここにいるなら、それは理由があるから。」</span>',
-    ab_likes_title:'✦ LIKES',ab_dislikes_title:'✦ DISLIKES',
-    ab_likes:'👼 angels<br>🌙 night<br>📻 white noise<br>🦋 butterflies<br>💾 old internet<br>🌸 sakura<br>📼 VHS',
-    ab_dislikes:'😴 skeptics<br>☀️ bright light<br>📱 new phones<br>🔇 static-free silence<br>🚪 closed doors<br>[REMOVED]',
-    li_title:'🔗 links',
-    li_spirit:'✦ SPIRITUAL RESOURCES ✦', li_friends:'✦ FRIENDS\' SITES ✦',
-    li_desc1:'messages from cosmic friends. main source.',
-    li_desc2:'contact diary. very honest.',
-    li_desc3:'orb photographs. scientific approach.',
-    li_friend1:'japanese site about anime and cooking',
-    li_friend2:'dark side of angel poetry',
-    li_friend3:'signal archive. similar to mine.',
-    li_add:'want to add your site to the list? → guestbook',
-    li_webcore:'∴ webcore',
-    lb_close:'[ CLOSE ]',
-    footer_text:'✦ this page is intended to be useful ✦<br>if you study the material on this website you will hopefully understand what our purpose here on earth has been.<br><br><span style="font-size:11px;opacity:0.5;">天使は常にここにいる // the angels have always been here // ©1998 heavens-relay.net</span>',
-    fn_general:'general',fn_transmissions:'transmissions',fn_dreams:'dreams',fn_art:'art',
-    tn_home:'← back',gn_home:'← back',an_home:'← back',ln_home:'← back',fn_home:'← back',
-    gn_all:'all',gn_angels:'angels',gn_eyes:'eyes',gn_crosses:'crosses',
-    an_trans:'transmissions',an_forum:'forum',
-    ab_music_label:'now playing:',ab_img_label:'avatar',
-  },
-  jp: {
-    popup_title:'✞ 入室 ✞',
-    popup_text:'このページは宇宙の存在からのメッセージを送信しています。<br>あなたが探していたものが見つかります。<br><span style="color:var(--mint);font-size:12px;letter-spacing:2px;">最適解像度: 800×600 · NETSCAPE 4.0+</span>',
-    popup_btn:'[ 入室する ]',
-    marquee:'✞ &nbsp; 我々はひとりではない &nbsp; ✞ &nbsp; 天使は見ている &nbsp; ✞ &nbsp; あなたの魂は見つかった &nbsp; ✞ &nbsp; 恐れるな &nbsp; ✞ &nbsp; 彼らはずっとここにいた &nbsp; ✞',
-    lang_label:'言語:',
-    subtitle:'天界通信 // 天使の記録 // celestial relay',
-    visitor_label:'訪問者 №',
-    online_label:'オンライン:',
-    sb_navigate:'∴ ナビ',
-    sb_watching:'見ている: 天使 3人',
-    sb_construction:'製作中',
-    nav_home:'ホーム', nav_trans:'通信', nav_gallery:'天使ギャラリー', nav_forum:'フォーラム', nav_about:'作者', nav_links:'リンク',
-    box_welcome_title:'✞ 天からのメッセージ ✞',
-    welcome_text:'<span class="rainbow-text">ようこそ。あなたがここにいるのは理由があります。</span><br><br>天使たちはあなたが生まれる前から送信しています。<br>このアーカイブには彼らの<em>メッセージ</em>、<em>警告</em>、<br>そして地上のすべての魂への<em>愛</em>があります。<br><br><span style="color:var(--static);font-size:12px;letter-spacing:3px;">読んでくれてありがとう。あなたは一人ではない。</span>',
-    sh_latest:'最近の通信', sh_teachings:'教え', sh_guestbook:'ゲストブック',
-    gb_hint:'✦ 天使へのメッセージを残してください ✦',
-    gb_btn:'[ アーカイブへ送信 ]',
-    entry1:'昨夜、受信状態は良好でした。アナエルは47分間ノイズを通して話しました。彼女は幕が薄くなったと言います。近いと言います。',
-    entry2:'また写真を見つけました。オーブのもの。赤で丸を付けました。中央のオーブをよく見ると <em style="color:var(--mint)">こちらを見返している顔</em>が見えます。',
-    entry3:'彼らは今この星を観察している天使の数を教えてくれました。<br>ここには書けません。大きすぎます。',
-    t1k:'地球の目的',t1v:'中継局。通過点。終点ではない。',
-    t2k:'天使の性質',t2v:'非物理的。周波数ベース。あなたのために形を選ぶ。',
-    t3k:'シグナル',t3v:'睡眠中に送信。受け入れる者に受信される。',
-    t4k:'警告',t4v:'— [データ削除済] —',
-    t5k:'次の接触',
-    st_date:'日付:',st_signal:'シグナル:',st_angels:'天使:',st_you:'あなた:',
-    fo_title:'💬 フォーラム / 掲示板',
-    fo_reply_title:'✦ メッセージを投稿 ✦',
-    fo_submit:'[ 投稿 ]', fo_clear:'[ クリア ]',
-    fo_members:'メンバー:', fo_posts:'投稿数:', fo_online:'オンライン:',
-    fo_rules:'1. 他者を尊重する<br>2. スパム禁止<br>3. 天使はすべて読んでいる<br>4. 真実を共有する<br>5. <span style="color:var(--blood)">ルール5は削除済</span>',
-    fo_name_ph:'名前 (ニック)', fo_msg_ph:'あなたのメッセージ...',
-    gal_title:'🖼 ギャラリー', gal_hint:'画像をクリックして表示',
-    gal_info:'すべての画像は手作り<br>Paint と Photoshop 3.0 で<br><br><span style="color:var(--mint)">禁止</span><br>許可なしのコピー<br><br><span style="color:var(--mint)">許可</span><br>個人利用のための保存',
-    tr_title:'📡 通信記録', tr_audio:'✦ 音声録音 #47 ✦',
-    tr_share:'✦ あなたの通信を共有 ✦', tr_share_hint:'メッセージを受け取ったら — ここに書いてください。アーカイブはすべて受け入れます。',
-    tr_textarea_ph:'通信を説明してください...',tr_submit:'[ アーカイブに追加 ]',
-    ts_total:'総記録数:',ts_verified:'確認済み:',ts_ongoing:'進行中:',
-    ab_title:'🕊 作者について',
-    ab_name_l:'名前:',ab_age_l:'年齢:',ab_loc_l:'場所:',ab_since_l:'オンライン開始:',ab_contact_l:'連絡先:',ab_status_l:'ステータス:',
-    ab_bio_title:'✦ 自己紹介 ✦',
-    ab_bio:'こんにちは！1995年からこのサイトを運営しています。<br><br>最初の接触は17歳のときでした。それ以来すべてを記録しています。<br><br>真実を知っていると主張しません。起きていることを記録するだけです。<br><br>このページに来たなら — あなたも<em>聴こえている</em>ということです。またはすぐ聴こえるようになります。<br><br><span style="color:var(--static);font-size:12px;letter-spacing:2px;">「もし君がここにいるなら、それは理由があるから。」</span>',
-    ab_likes_title:'✦ 好き',ab_dislikes_title:'✦ 嫌い',
-    ab_likes:'👼 天使<br>🌙 夜<br>📻 ホワイトノイズ<br>🦋 蝶々<br>💾 古いインターネット<br>🌸 桜<br>📼 VHS',
-    ab_dislikes:'😴 懐疑論者<br>☀️ 明るい光<br>📱 新しい電話<br>🔇 ノイズのない静寂<br>🚪 閉まったドア<br>[削除済]',
-    li_title:'🔗 リンク集',
-    li_spirit:'✦ スピリチュアルリソース ✦', li_friends:'✦ 友人のサイト ✦',
-    li_desc1:'宇宙の友からのメッセージ。主要ソース。',
-    li_desc2:'接触日記。とても正直。',
-    li_desc3:'オーブの写真。科学的アプローチ。',
-    li_friend1:'アニメと料理の日本サイト',
-    li_friend2:'天使詩の暗黒面',
-    li_friend3:'シグナルアーカイブ。私のサイトに似ている。',
-    li_add:'リストにサイトを追加したい? → ゲストブック',
-    li_webcore:'∴ ウェブコア',
-    lb_close:'[ 閉じる ]',
-    footer_text:'✦ このページは役に立つことを意図しています ✦<br>このウェブサイトの内容を学べば、地球における私たちの目的が理解できるでしょう。<br><br><span style="font-size:11px;opacity:0.5;">天使は常にここにいる // ©1998 heavens-relay.net</span>',
-    fn_general:'一般',fn_transmissions:'通信',fn_dreams:'夢',fn_art:'アート',
-    tn_home:'← 戻る',gn_home:'← 戻る',an_home:'← 戻る',ln_home:'← 戻る',fn_home:'← 戻る',
-    gn_all:'すべて',gn_angels:'天使',gn_eyes:'目',gn_crosses:'十字架',
-    an_trans:'通信',an_forum:'フォーラム',
-    ab_music_label:'再生中:',ab_img_label:'アバター',
-  }
-};
- 
-let currentLang = 'ru';
- 
-const ids = [
-  'popup_title','popup_text','marquee','lang_label','subtitle','visitor_label','online_label',
-  'sb_navigate','sb_watching','sb_construction',
-  'nav_home','nav_trans','nav_gallery','nav_forum','nav_about','nav_links',
-  'box_welcome_title','welcome_text','sh_latest','sh_teachings','sh_guestbook',
-  'gb_hint','gb_btn','entry1','entry2','entry3',
-  't1k','t1v','t2k','t2v','t3k','t3v','t4k','t4v','t5k',
-  'st_date','st_signal','st_angels','st_you',
-  'fo_title','fo_reply_title','fo_submit','fo_clear','fo_members','fo_posts','fo_online','fo_rules',
-  'gal_title','gal_hint','gal_info',
-  'tr_title','tr_audio','tr_share','tr_share_hint','tr_submit',
-  'ts_total','ts_verified','ts_ongoing',
-  'ab_title','ab_name_l','ab_age_l','ab_loc_l','ab_since_l','ab_contact_l','ab_status_l',
-  'ab_bio_title','ab_bio','ab_likes_title','ab_dislikes_title','ab_likes','ab_dislikes',
-  'li_title','li_spirit','li_friends','li_desc1','li_desc2','li_desc3',
-  'li_friend1','li_friend2','li_friend3','li_add','li_webcore',
-  'lb_close','footer_text',
-  'fn_general','fn_transmissions','fn_dreams','fn_art',
-  'tn_home','gn_home','an_home','ln_home','fn_home',
-  'gn_all','gn_angels','gn_eyes','gn_crosses','an_trans','an_forum',
-  'ab_music_label','ab_img_label'
-];
- 
-function setLang(l) {
-  currentLang = l;
-  document.getElementById('btn-ru').classList.toggle('active', l==='ru');
-  document.getElementById('btn-en').classList.toggle('active', l==='en');
-  document.getElementById('btn-jp').classList.toggle('active', l==='jp');
- 
-  const d = lang[l];
- 
-  // special elements
-  document.getElementById('popup-title').innerHTML = d.popup_title;
-  document.getElementById('popup-text').innerHTML = d.popup_text;
-  document.querySelector('#popup .submit-btn-alt').textContent = d.popup_btn;
-  document.getElementById('marquee-text').innerHTML = d.marquee;
-  document.getElementById('lang-label').textContent = d.lang_label;
-  document.getElementById('site-subtitle').textContent = d.subtitle;
- 
-  // update tabs labels
-  const tabMap = {
-    'tab-home': l==='ru'?'✞ главная':l==='en'?'✞ home':'✞ ホーム',
-    'tab-transmissions': l==='ru'?'📡 трансляции':l==='en'?'📡 transmissions':'📡 送信',
-    'tab-gallery': l==='ru'?'🖼 галерея':l==='en'?'🖼 gallery':'🖼 ギャラリー',
-    'tab-about': l==='ru'?'🕊 об авторе':l==='en'?'🕊 about':'🕊 作者',
-    'tab-links': l==='ru'?'🔗 ссылки':l==='en'?'🔗 links':'🔗 リンク',
-  };
-  for(const [id,txt] of Object.entries(tabMap)){
-    const el=document.getElementById(id);
-    if(el){el.innerHTML=txt;}
-  }
-  const tabForum=document.getElementById('tab-forum');
-  if(tabForum) tabForum.innerHTML=(l==='ru'?'💬 форум ':l==='en'?'💬 forum ':' 💬 フォーラム ')+'<span class="gif-new">NEW</span>';
- 
-  // update placeholder texts
-  const gbName=document.getElementById('gb-name');
-  if(gbName) gbName.placeholder = l==='ru'?'твоё имя (или имя сосуда)':l==='en'?'your name (or vessel name)':'名前（器の名前）';
-  const gbLoc=document.getElementById('gb-loc');
-  if(gbLoc) gbLoc.placeholder = l==='ru'?'местонахождение на земле':l==='en'?'location on earth':'地球上の場所';
-  const gbMsg=document.getElementById('gb-msg');
-  if(gbMsg) gbMsg.placeholder = l==='ru'?'твоё сообщение... ты получал трансляцию? чувствуешь, что за тобой наблюдают?':l==='en'?'your message... have you received a transmission?':'あなたのメッセージ...通信を受けましたか？';
-  const foName=document.getElementById('fo-name');
-  if(foName) foName.placeholder = d.fo_name_ph;
-  const foMsg=document.getElementById('fo-msg');
-  if(foMsg) foMsg.placeholder = d.fo_msg_ph;
-  const trTextarea=document.getElementById('tr-textarea');
-  if(trTextarea) trTextarea.placeholder = d.tr_textarea_ph;
- 
-  // populate all data-keyed elements
-  for(const key of ids){
-    const el=document.getElementById(key);
-    if(!el) continue;
-    const val=d[key];
-    if(val===undefined) continue;
-    if(key==='marquee'){document.getElementById('marquee-text').innerHTML=val;continue;}
-    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=val;
-    else el.innerHTML=val;
-  }
- 
-  // rebuild forum
-  initForum();
-  // rebuild gallery
-  initGallery();
-}
- 
-// ─── PAGES ───
-function showPage(p){
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  const tab=document.getElementById('tab-'+p);
-  if(tab) tab.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
- 
-// ─── GALLERY ───
-const galleryItems = [
-  {cat:'angels', emoji:'👼', label:{ru:'ангел #1',en:'angel #1',jp:'天使 #1'}, bg:'#1a0a2e', col:'#c8b8e8'},
-  {cat:'angels', emoji:'🕊️', label:{ru:'голубь',en:'dove',jp:'鳩'}, bg:'#0a1520', col:'#ffffff'},
-  {cat:'crosses', emoji:'✝️', label:{ru:'крест #1',en:'cross #1',jp:'十字架 #1'}, bg:'#1a0000', col:'#ffd700'},
-  {cat:'eyes', emoji:'👁️', label:{ru:'глаз #1',en:'eye #1',jp:'目 #1'}, bg:'#05000a', col:'#00ffcc'},
-  {cat:'angels', emoji:'😇', label:{ru:'ореол',en:'halo',jp:'光輪'}, bg:'#0d0818', col:'#ffd700'},
-  {cat:'crosses', emoji:'⛪', label:{ru:'церковь',en:'church',jp:'教会'}, bg:'#050510', col:'#c8b8e8'},
-  {cat:'eyes', emoji:'🔮', label:{ru:'орб',en:'orb',jp:'オーブ'}, bg:'#000520', col:'#6666ff'},
-  {cat:'angels', emoji:'🌟', label:{ru:'звезда',en:'star',jp:'星'}, bg:'#0d0818', col:'#ffd700'},
-  {cat:'crosses', emoji:'🕯️', label:{ru:'свеча',en:'candle',jp:'蝋燭'}, bg:'#1a0000', col:'#ff8800'},
-  {cat:'eyes', emoji:'🌙', label:{ru:'луна',en:'moon',jp:'月'}, bg:'#050518', col:'#c8b8e8'},
-  {cat:'angels', emoji:'🦋', label:{ru:'бабочка',en:'butterfly',jp:'蝶'}, bg:'#0a0518', col:'#ff9de2'},
-  {cat:'crosses', emoji:'⚜️', label:{ru:'символ',en:'symbol',jp:'紋章'}, bg:'#1a1000', col:'#ffd700'},
-];
- 
-let galleryFilter = 'all';
- 
-function filterGallery(f){
-  galleryFilter = f;
-  initGallery();
-}
- 
-function initGallery(){
-  const grid = document.getElementById('gallery-grid');
-  if(!grid) return;
-  grid.innerHTML = '';
-  const filtered = galleryFilter==='all' ? galleryItems : galleryItems.filter(i=>i.cat===galleryFilter);
-  filtered.forEach((item,idx)=>{
-    const div = document.createElement('div');
-    div.className = 'gal-item';
-    div.innerHTML = `
-      <div style="background:${item.bg};width:100%;padding-top:100%;position:relative;border:1px solid ${item.col}33;">
-        <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;animation:floatBob ${2+idx*0.3}s ease-in-out infinite;animation-delay:${-idx*0.4}s">${item.emoji}</div>
-      </div>
-      <div class="gal-label" style="color:${item.col}">${item.label[currentLang]}</div>
-    `;
-    div.onclick = ()=>openLightbox(item.emoji, item.label[currentLang], item.bg, item.col);
-    grid.appendChild(div);
-  });
-}
- 
-function openLightbox(emoji, label, bg, col){
-  document.getElementById('lightbox-content').innerHTML =
-    `<div style="background:${bg};width:200px;height:200px;display:flex;align-items:center;justify-content:center;font-size:80px;border:2px solid ${col};animation:floatBob 2s ease-in-out infinite">${emoji}</div>`;
-  document.getElementById('lightbox-label').textContent = label;
-  document.getElementById('lightbox').classList.add('open');
-}
-function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
- 
-// ─── FORUM ───
-let forumSectionCurrent = 'general';
-const forumData = {
-  general: [
-    {user:'AngelWatcher',rank:'хранитель архива',posts:342,date:'1998.03.13',text:{ru:'Рада видеть всех здесь. Этот форум — место для тех, кто слышит. Делитесь свободно. Ангелы читают каждое слово.',en:'Glad to see everyone here. This forum is a place for those who hear. Share freely. The angels read every word.',jp:'ここに皆さんがいて嬉しいです。このフォーラムは聴こえる人のための場所です。自由に共有してください。天使はすべての言葉を読んでいます。'},sig:'✞ since 1994 ✞'},
-    {user:'void_33',rank:'наблюдатель',posts:77,date:'1998.03.12',text:{ru:'Снова видел тени у кровати в 4:44. Уже третий раз за месяц. Кто-нибудь ещё?',en:'Saw shadows by the bed at 4:44 again. Third time this month. Anyone else?',jp:'また4:44にベッドの横で影を見ました。今月3回目です。同じ人いますか？'},sig:''},
-    {user:'天使探偵',rank:'получатель сигнала',posts:156,date:'1998.03.11',text:{ru:'Я из Токио. Слышу голос уже 2 года. Он говорит на семи языках сразу. Очень рада что нашла этот сайт.',en:'I am from Tokyo. I have been hearing the voice for 2 years. It speaks in seven languages at once. Very happy I found this site.',jp:'東京からです。2年間声を聞いています。7つの言語を同時に話します。このサイトを見つけてとても嬉しいです。'},sig:'東京より愛を込めて ♡'},
-  ],
-  transmissions:[
-    {user:'signal_recv',rank:'получатель сигнала',posts:28,date:'1998.03.10',text:{ru:'Запись №51. В 3:33 радио само включилось. Играла частота 144 Гц на протяжении 7 минут ровно. Потом тишина.',en:'Recording #51. At 3:33 the radio turned itself on. Played 144 Hz frequency for exactly 7 minutes. Then silence.',jp:'録音#51。3:33にラジオが自然に点いた。ちょうど7分間144Hzの周波数が流れた。その後沈黙。'},sig:''},
-    {user:'AngelWatcher',rank:'хранитель архива',posts:342,date:'1998.03.08',text:{ru:'Аудиозапись #47 добавлена. Голос чёткий как никогда. Перевод занял 3 дня. Результаты выложены в разделе Трансляции.',en:'Audio recording #47 added. Voice clearer than ever. Translation took 3 days. Results posted in Transmissions section.',jp:'音声録音#47を追加しました。声がかつてないほど明瞭です。翻訳に3日かかりました。結果は通信セクションに掲載されています。'},sig:'✞ since 1994 ✞'},
-  ],
-  dreams:[
-    {user:'dreamcatcher_x',rank:'новичок',posts:5,date:'1998.03.14',text:{ru:'Сон о белом коридоре. Я видела это три ночи подряд. В конце всегда фигура без лица. Она держит что-то — но я не могу разглядеть что.',en:'Dream about a white corridor. Saw it three nights in a row. At the end always a faceless figure. She is holding something — but I cannot make out what.',jp:'白い廊下の夢。3夜連続で見ました。最後にはいつも顔のない人物がいます。何かを持っている——でも何か見分けられません。'},sig:''},
-    {user:'void_33',rank:'наблюдатель',posts:77,date:'1998.03.09',text:{ru:'Тот же сон что и у dreamcatcher_x! Белый коридор! Это не совпадение. Архив должен это зафиксировать.',en:'Same dream as dreamcatcher_x! White corridor! This is not a coincidence. The archive should record this.',jp:'dreamcatcher_xと同じ夢！白い廊下！これは偶然ではありません。アーカイブはこれを記録すべきです。'},sig:''},
-  ],
-  art:[
-    {user:'pixel_angel',rank:'наблюдатель',posts:44,date:'1998.03.07',text:{ru:'Нарисовала нового ангела в Paint. Заняло 6 часов. Его глаза получились сами — я не планировала их такими делать.',en:'Drew a new angel in Paint. Took 6 hours. His eyes turned out on their own — I did not plan to make them that way.',jp:'ペイントで新しい天使を描きました。6時間かかりました。目は自然にそうなりました——そう描くつもりではありませんでした。'},sig:'✦ painter of heaven ✦'},
-  ]
-};
- 
-let userPosts = [];
- 
-function initForum(){
-  showForumSection(forumSectionCurrent);
-}
- 
-function showForumSection(section){
-  forumSectionCurrent = section;
-  ['general','transmissions','dreams','art'].forEach(s=>{
-    const el=document.getElementById('fn-'+s);
-    if(el) el.style.color = s===section ? 'var(--mint)' : '';
-  });
-  renderForum();
-}
- 
-function renderForum(){
-  const container=document.getElementById('forum-posts-container');
-  if(!container) return;
-  container.innerHTML='';
-  const posts = [...(forumData[forumSectionCurrent]||[]), ...userPosts.filter(p=>p.section===forumSectionCurrent)];
-  if(!posts.length){
-    container.innerHTML=`<div style="color:var(--static);font-size:14px;padding:20px;text-align:center;border:1px dashed var(--static);">${currentLang==='ru'?'пока нет сообщений...':currentLang==='en'?'no posts yet...':'まだ投稿がありません...'}</div>`;
-    return;
-  }
-  posts.forEach(p=>{
-    const txt = typeof p.text==='object' ? (p.text[currentLang]||p.text.en) : p.text;
-    const div=document.createElement('div');
-    div.className='forum-post';
-    div.innerHTML=`
-      <div class="forum-user">
-        <div class="gif-eye-anim" style="font-size:28px">👤</div>
-        <div class="forum-username">${p.user}</div>
-        <span class="forum-rank">${typeof p.rank==='object'?(p.rank[currentLang]||p.rank.ru):p.rank}</span>
-        <div class="forum-posts">${currentLang==='ru'?'постов':currentLang==='en'?'posts':'投稿数'}: ${p.posts||1}</div>
-      </div>
-      <div class="forum-body">
-        <div class="forum-header">${currentLang==='ru'?'дата':currentLang==='en'?'date':'日付'}: ${p.date}</div>
-        <div class="forum-text">${txt}</div>
-        ${p.sig?`<div class="forum-sig">${p.sig}</div>`:''}
-      </div>
-    `;
-    container.appendChild(div);
-  });
-}
- 
-function postForumMessage(){
-  const name=document.getElementById('fo-name').value.trim();
-  const msg=document.getElementById('fo-msg').value.trim();
-  const rank=document.getElementById('fo-rank').value;
-  if(!name||!msg) return;
-  const now=new Date();
-  const dateStr=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-  userPosts.push({user:name,rank,posts:1,date:dateStr,text:msg,sig:'',section:forumSectionCurrent});
-  document.getElementById('fo-name').value='';
-  document.getElementById('fo-msg').value='';
-  renderForum();
-  document.getElementById('fo-submit').textContent=currentLang==='ru'?'[ ✦ ОПУБЛИКОВАНО ✦ ]':currentLang==='en'?'[ ✦ POSTED ✦ ]':'[ ✦ 投稿済 ✦ ]';
-  setTimeout(()=>{document.getElementById('fo-submit').textContent=lang[currentLang].fo_submit;},2000);
-}
- 
-function clearForum(){
-  document.getElementById('fo-name').value='';
-  document.getElementById('fo-msg').value='';
-}
- 
-// ─── GUESTBOOK ───
-function submitGuestbook(btn){
-  btn.textContent=currentLang==='ru'?'[ ✦ ПРИНЯТО АРХИВОМ ✦ ]':currentLang==='en'?'[ ✦ RECEIVED BY ARCHIVE ✦ ]':'[ ✦ アーカイブが受信 ✦ ]';
-  btn.style.color='var(--mint)';btn.style.borderColor='var(--mint)';
-  setTimeout(()=>{btn.textContent=lang[currentLang].gb_btn;btn.style.color='';btn.style.borderColor='';},3000);
-}
- 
-function submitTransmission(btn){
-  btn.textContent=currentLang==='ru'?'[ ✦ ДОБАВЛЕНО ✦ ]':currentLang==='en'?'[ ✦ ADDED ✦ ]':'[ ✦ 追加済 ✦ ]';
-  setTimeout(()=>{btn.textContent=lang[currentLang].tr_submit;},2500);
-}
- 
-// ─── POPUP ───
-function closePopup(){
-  document.getElementById('popup').style.display='none';
-  document.getElementById('overlay').style.display='none';
-}
- 
-// ─── FLOATING SYMBOLS ───
-const symbols=['✞','✝','†','✦','⊹','✧','☽','⋆','👼','🦋'];
-const fl=document.getElementById('floatLayer');
-function spawnF(){
-  const el=document.createElement('div');
-  el.className='fa';
-  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+'vw';
-  el.style.animationDuration=(9+Math.random()*10)+'s';
-  el.style.animationDelay=(Math.random()*3)+'s';
-  el.style.fontSize=(9+Math.random()*16)+'px';
-  el.style.color=Math.random()>0.7?'#8b0000':'#c8b8e8';
-  fl.appendChild(el);
-  setTimeout(()=>el.remove(),22000);
-}
-setInterval(spawnF,1400);
-for(let i=0;i<6;i++) setTimeout(spawnF,i*250);
- 
-// ─── CURSOR TRAIL ───
-const tc=['✞','✦','†','·'];
-document.addEventListener('mousemove',e=>{
-  if(Math.random()>0.88){
-    const t=document.createElement('div');
-    t.className='cursor-trail';
-    t.textContent=tc[Math.floor(Math.random()*tc.length)];
-    t.style.left=e.clientX+'px';
-    t.style.top=e.clientY+'px';
-    document.body.appendChild(t);
-    setTimeout(()=>t.remove(),700);
-  }
-});
- 
-// ─── INIT ───
-window.addEventListener('load',()=>{
-  initGallery();
-  initForum();
-  setLang('ru');
-});
-</script>
+
+
+<!-- ═══ SCRIPTS ═══ -->
+<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
 </body>
 </html>
- 

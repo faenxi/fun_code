@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Noto+Serif+JP:wght@300;400&family=Special+Elite&display=swap');
+
+/* ─── CSS VARIABLES ─── */
+:root {
+  --lav: #c8b8e8;
+  --deep: #0d0818;
+  --angel: #f0e8ff;
+  --blood: #8b0000;
+  --mint: #00ffcc;
+  --static: #6a5a8a;
+  --mid: #1a0a2e;
+  --pink: #ff9de2;
+  --yellow: #ffd700;
+}
+
+/* ─── RESET ─── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─── BODY ─── */
+body {
+  background-color: var(--deep);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(200,184,232,0.025) 2px, rgba(200,184,232,0.025) 4px),
+    radial-gradient(ellipse at 15% 50%, rgba(138,100,200,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(0,255,200,0.04) 0%, transparent 45%);
+  color: var(--lav);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  overflow-x: hidden;
+  cursor: crosshair;
+  min-height: 100vh;
+}
+
+/* SCANLINES overlay */
+body::before {
+  content: '';
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(transparent, transparent 1px, rgba(0,0,0,0.12) 1px, rgba(0,0,0,0.12) 2px);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── KEYFRAME ANIMATIONS ─── */
+@keyframes floatBob    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes sparkSeq    { 0%,100%{opacity:1} 25%{opacity:0} 50%{opacity:1} 75%{opacity:0.3} }
+@keyframes rainbowCycle{ 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)} }
+@keyframes glitchShift { 0%,90%,100%{transform:translate(0)} 92%{transform:translate(-3px,1px)} 94%{transform:translate(3px,-1px)} 96%{transform:translate(0,2px)} 98%{transform:translate(-1px,0)} }
+@keyframes blink       { 50%{opacity:0} }
+@keyframes pulse       { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.7;transform:scale(0.97)} }
+@keyframes fadeInUp    { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes spinCross   { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes warpColors  { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes floatUpBg   { 0%{opacity:0;transform:translateY(100vh)} 10%{opacity:0.4} 90%{opacity:0.15} 100%{opacity:0;transform:translateY(-80px)} }
+
+/* ─── GIF-LIKE DECORATIVE ELEMENTS ─── */
+.gif-angel {
+  display: inline-block;
+  animation: floatBob 2.5s ease-in-out infinite;
+  font-size: 32px;
+  filter: drop-shadow(0 0 8px rgba(200,184,232,0.8));
+}
+.gif-sparkle {
+  display: inline-block;
+  font-size: 16px;
+  animation: sparkSeq 1.2s step-end infinite;
+  color: var(--yellow);
+}
+.gif-sparkle:nth-child(2) { animation-delay: 0.3s; }
+.gif-sparkle:nth-child(3) { animation-delay: 0.6s; }
+.gif-cross {
+  display: inline-block;
+  animation: spinCross 4s linear infinite;
+  font-size: 20px;
+  color: var(--yellow);
+  filter: drop-shadow(0 0 6px rgba(255,215,0,0.7));
+}
+.gif-eye-anim { display: inline-block; animation: pulse 2s ease-in-out infinite; }
+.gif-butterfly {
+  display: inline-block;
+  animation: floatBob 1.8s ease-in-out infinite, rainbowCycle 4s linear infinite;
+  font-size: 24px;
+}
+.gif-star-row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.gif-star {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--yellow);
+  animation: sparkSeq 1s step-end infinite;
+}
+.gif-star:nth-child(odd) { animation-delay: 0.5s; color: var(--pink); }
+.gif-deco-bar {
+  height: 6px;
+  background: linear-gradient(90deg, #8b0000, #c8b8e8, #00ffcc, #ffd700, #ff9de2, #8b0000);
+  background-size: 400%;
+  animation: warpColors 3s linear infinite;
+  margin: 6px 0;
+}
+.gif-under-construction {
+  display: inline-block;
+  background: repeating-linear-gradient(45deg, #000, #000 5px, #ffd700 5px, #ffd700 10px);
+  color: #000;
+  font-size: 13px;
+  padding: 3px 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  animation: blink 1s step-end infinite;
+}
+.gif-new {
+  display: inline-block;
+  background: var(--blood);
+  color: #fff;
+  font-size: 12px;
+  padding: 1px 5px;
+  animation: blink 0.7s step-end infinite;
+  vertical-align: middle;
+}
+.gif-envelope { display: inline-block; animation: floatBob 3s ease-in-out infinite; font-size: 22px; }
+
+/* ─── RAINBOW TEXT ─── */
+.rainbow-text {
+  background: linear-gradient(90deg, #ff9de2, #c8b8ff, #9fffd4, #ffd9a0, #ff9de2);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: warpColors 3s linear infinite;
+  display: inline-block;
+}
+
+/* ─── FLOATING BACKGROUND SYMBOLS ─── */
+.floating-angels { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; overflow: hidden; }
+.fa { position: absolute; font-size: 20px; opacity: 0; animation: floatUpBg linear infinite; text-shadow: 0 0 8px rgba(200,184,232,0.6); }
+
+/* ─── CURSOR TRAIL ─── */
+.cursor-trail { position: fixed; pointer-events: none; z-index: 99998; font-size: 11px; color: var(--mint); animation: fadeInUp 0.7s forwards; }
+
+/* ─── JAPANESE TEXT ─── */
+.jp-text { font-family: 'Noto Serif JP', serif; font-size: 11px; color: rgba(100,90,130,0.55); letter-spacing: 2px; text-align: center; margin: 4px 0; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 700px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar, .sidebar-right { border: none; border-bottom: 1px dashed var(--static); }
+  .forum-post { grid-template-columns: 1fr; }
+  .forum-user { border-right: none; border-bottom: 1px dashed var(--static); }
+}
